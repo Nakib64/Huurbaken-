@@ -100,7 +100,30 @@ export function useLuxuryMotion(
           });
         });
 
-        // 5. Below-hero section headlines & statements: lens focus-pull reveal
+        // 5. Scrubbed word-by-word gray -> black statement reveal (and reverse on scroll up)
+        const wordScrubBlocks = gsap.utils.toArray<HTMLElement>('[data-word-scrub]', root);
+        wordScrubBlocks.forEach((block) => {
+          const words = gsap.utils.toArray<HTMLElement>('[data-scrub-word]', block);
+          if (words.length === 0) return;
+
+          gsap.fromTo(
+            words,
+            { color: '#C4C2BC' },
+            {
+              color: '#141615',
+              ease: 'none',
+              stagger: 0.08,
+              scrollTrigger: {
+                trigger: block,
+                start: 'top 80%',
+                end: 'center 42%',
+                scrub: 0.35,
+              },
+            },
+          );
+        });
+
+        // 6. Below-hero section headlines & statements: lens focus-pull reveal
         const focusEls = gsap.utils.toArray<HTMLElement>('[data-reveal-focus]', root);
         focusEls.forEach((el) => {
           gsap.from(el, {

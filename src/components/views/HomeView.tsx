@@ -154,10 +154,18 @@ export function HomeView() {
             {t.home.approachEyebrow}
           </span>
           <h2
-            data-reveal-focus
-            className="font-headline text-headline-md lg:text-headline-lg text-on-surface font-bold text-balance"
+            data-word-scrub
+            className="font-headline text-headline-md lg:text-headline-lg text-[#C4C2BC] motion-reduce:text-on-surface font-bold text-balance"
           >
-            {t.home.approachStatement}
+            {t.home.approachStatement.split(/(\s+)/).map((token, idx) =>
+              /^\s+$/.test(token) ? (
+                token
+              ) : (
+                <span key={idx} data-scrub-word>
+                  {token}
+                </span>
+              ),
+            )}
           </h2>
           <Link
             data-reveal-focus
