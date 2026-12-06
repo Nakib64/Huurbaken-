@@ -27,9 +27,9 @@ export function PrivacyView() {
 
       <main className="flex-1">
         {/* SECTION 1: Minimal Legal Header */}
-        <section className="bg-surface pt-16 pb-12 px-6 lg:px-12 border-b border-outline-subtle">
+        <section className="bg-surface pt-10 sm:pt-14 lg:pt-16 pb-10 lg:pb-12 px-5 sm:px-6 lg:px-12 border-b border-outline-subtle">
           <div className="mx-auto max-w-[1280px]">
-            <div className="flex flex-col gap-4 max-w-3xl">
+            <div className="flex flex-col gap-3 sm:gap-4 max-w-3xl">
               <span
                 data-hero-focus
                 className="font-label text-label-sm uppercase text-on-surface-muted"
@@ -59,12 +59,44 @@ export function PrivacyView() {
         </section>
 
         {/* SECTION 2: 12-Column Sticky Table of Contents + Editorial Prose */}
-        <section className="bg-surface py-16 lg:py-20 px-6 lg:px-12">
-          <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Left Sticky Sidebar (4 cols) */}
+        <section className="bg-surface py-10 sm:py-16 lg:py-20 px-5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Mobile Compact Jump Pills (< 1024px) */}
+            <div className="lg:hidden -mx-5 sm:-mx-6 px-5 sm:px-6 flex items-center gap-2 overflow-x-auto no-scrollbar">
+              {t.privacy.sections.map((sec) => {
+                const isActive = activeId === sec.id;
+                return (
+                  <a
+                    key={sec.id}
+                    href={`#${sec.id}`}
+                    onClick={(e) => handleJump(e, sec.id)}
+                    className={`shrink-0 rounded-full border px-3.5 py-2 font-label text-label-md whitespace-nowrap tabular-nums transition-colors ${
+                      isActive
+                        ? 'border-on-surface bg-on-surface text-on-dark'
+                        : 'border-outline-subtle bg-surface-stone text-on-surface-muted hover:text-on-surface'
+                    }`}
+                  >
+                    {sec.tocLabel}
+                  </a>
+                );
+              })}
+              <a
+                href="#impressum"
+                onClick={(e) => handleJump(e, 'impressum')}
+                className={`shrink-0 rounded-full border px-3.5 py-2 font-label text-label-md whitespace-nowrap tabular-nums transition-colors ${
+                  activeId === 'impressum'
+                    ? 'border-on-surface bg-on-surface text-on-dark'
+                    : 'border-outline-subtle bg-surface-stone text-on-surface-muted hover:text-on-surface'
+                }`}
+              >
+                {t.privacy.impressum.tocLabel}
+              </a>
+            </div>
+
+            {/* Desktop Sticky Sidebar (4 cols) */}
             <aside
               data-hero-float
-              className="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-4"
+              className="hidden lg:flex lg:col-span-4 lg:sticky lg:top-24 flex-col gap-4"
             >
               <span className="font-label text-label-sm uppercase text-on-surface-muted">
                 {t.privacy.contentsLabel}

@@ -20,9 +20,9 @@ export function ContactView() {
 
       <main id="contact-top" className="flex-1">
         {/* SECTION 1: Compact Editorial Header */}
-        <section className="bg-surface-stone pt-12 pb-10 px-6 lg:px-12">
+        <section className="bg-surface-stone pt-8 sm:pt-12 pb-6 sm:pb-10 px-5 sm:px-6 lg:px-12">
           <div className="mx-auto max-w-[1280px]">
-            <div className="flex flex-col gap-3 max-w-2xl">
+            <div className="flex flex-col gap-2.5 sm:gap-3 max-w-2xl">
               <span
                 data-hero-focus
                 className="font-label text-label-sm uppercase text-on-surface-muted"
@@ -45,13 +45,13 @@ export function ContactView() {
           </div>
         </section>
 
-        {/* SECTION 2: 12-Column Conversion Split */}
-        <section id="assessment-form" className="bg-surface-stone pb-20 px-6 lg:px-12">
-          <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Left Sticky Column (4 cols) */}
+        {/* SECTION 2: 12-Column Conversion Split (Form First on Mobile!) */}
+        <section id="assessment-form" className="bg-surface-stone pb-14 lg:pb-20 px-5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left Sticky Column (4 cols desktop; appears below form on mobile) */}
             <aside
               data-stagger-group
-              className="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-6"
+              className="order-2 lg:order-1 lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-5 lg:gap-6"
             >
               {/* Card 1: What to expect */}
               <div
@@ -127,11 +127,11 @@ export function ContactView() {
               </div>
             </aside>
 
-            {/* Right Main Form Card (8 cols) */}
-            <div data-hero-float className="lg:col-span-8">
+            {/* Right Main Form Card (8 cols desktop; first thing visitors see on mobile) */}
+            <div data-hero-float className="order-1 lg:order-2 lg:col-span-8">
               <Suspense
                 fallback={
-                  <div className="rounded-2xl border border-outline-subtle bg-surface p-8 lg:p-12 min-h-[520px]" />
+                  <div className="rounded-2xl border border-outline-subtle bg-surface p-5 sm:p-8 lg:p-12 min-h-[420px] lg:min-h-[520px]" />
                 }
               >
                 <AssessmentForm />

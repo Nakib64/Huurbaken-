@@ -59,13 +59,18 @@ export function HuurbakenLogo({
   className = '',
 }: HuurbakenLogoProps) {
   const textColor = variant === 'dark' ? 'text-on-dark' : 'text-on-surface';
-  const iconSize = size === 'sm' ? 25 : 28;
+  const iconSize = size === 'sm' ? 23 : 27;
+  // Avoid overriding caller-supplied display classes such as `hidden` in Tailwind v4 cascade.
+  const hasCustomDisplay = /\b(?:hidden|flex|inline-flex|block|inline-block|grid)\b/.test(
+    className,
+  );
+  const displayClass = hasCustomDisplay ? '' : 'inline-flex';
 
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`.trim()}>
+    <span className={`${displayClass} items-center gap-2.5 sm:gap-3 ${className}`.trim()}>
       <HuurbakenMark variant={variant} size={iconSize} />
       <span
-        className={`font-headline text-title-md sm:text-headline-sm uppercase tracking-widest transition-colors duration-300 ease-out ${textColor}`}
+        className={`font-headline text-title-md sm:text-headline-sm uppercase tracking-widest whitespace-nowrap transition-colors duration-300 ease-out ${textColor}`}
       >
         HUURBAKEN
       </span>

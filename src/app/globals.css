@@ -144,6 +144,15 @@
   font-variant-numeric: tabular-nums;
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Smooth details summary arrow / marker reset */
 summary::-webkit-details-marker {
   display: none;

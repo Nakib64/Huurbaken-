@@ -42,16 +42,16 @@ const DOCK_SECONDARY_ROUTES: readonly RouteKey[] = [
 function getRouteIcon(key: RouteKey) {
   switch (key) {
     case 'home':
-      return <NavHomeIcon className="text-[22px]" />;
+      return <NavHomeIcon className="text-[20px]" />;
     case 'howItWorks':
-      return <NavProcessIcon className="text-[22px]" />;
+      return <NavProcessIcon className="text-[20px]" />;
     case 'about':
-      return <NavAboutIcon className="text-[22px]" />;
+      return <NavAboutIcon className="text-[20px]" />;
     case 'faq':
-      return <NavFaqIcon className="text-[22px]" />;
+      return <NavFaqIcon className="text-[20px]" />;
     case 'contact':
     case 'privacy':
-      return <NavContactIcon className="text-[22px]" />;
+      return <NavContactIcon className="text-[20px]" />;
   }
 }
 
@@ -77,7 +77,7 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
   };
 
   useEffect(() => {
-    const mobileThreshold = variant === 'hero' ? 48 : 20;
+    const mobileThreshold = variant === 'hero' ? 40 : 16;
     const dockEnterThreshold = 120;
     const dockExitThreshold = 56;
 
@@ -95,6 +95,26 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [variant]);
+
+  // Close mobile drawer on Escape and prevent background scroll while open
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileOpen]);
 
   // GSAP delayed, silky curved bend-to-right-column transition on desktop (>= 1024px)
   useEffect(() => {
@@ -166,7 +186,6 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
       const tl = gsap.timeline();
 
       if (isDesktopDocked) {
-        // 1) Intentional gentle delay + unhurried rightward curve fade on horizontal bar
         tl.to(topEl, {
           x: 130,
           y: 26,
@@ -181,7 +200,6 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
           },
         });
 
-        // 2) Liquid waterdrop column glides along a slow, curved diagonal bend into right edge
         tl.fromTo(
           dockEl,
           {
@@ -225,7 +243,6 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
           '-=0.18',
         );
 
-        // 3) Smooth delayed cascade of droplet buttons inside the column
         if (dockItems.length > 0) {
           tl.fromTo(
             dockItems,
@@ -242,7 +259,6 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
           );
         }
       } else {
-        // Reverse: unhurried curved arc back into the horizontal top navbar
         tl.to(dockEl, {
           keyframes: [
             {
@@ -305,6 +321,15 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
     router.push('/contact');
   };
 
+  const handleMobilePrimaryCta = () => {
+    setMobileOpen(false);
+    if (variant === 'hero') {
+      scrollTo('#lead-capture');
+      return;
+    }
+    router.push('/contact');
+  };
+
   // Waterdrop / liquid glass styling tokens
   const dockShellGlass =
     'bg-white/55 backdrop-blur-2xl backdrop-saturate-150 border border-white/70 shadow-[0_20px_54px_rgba(15,23,42,0.14),inset_0_1.5px_1px_rgba(255,255,255,0.92),inset_0_-2px_6px_rgba(20,22,21,0.06)]';
@@ -352,7 +377,6 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
 
           <div className="h-px w-7 bg-on-surface/12" aria-hidden="true" />
 
-          {/* Secondary Page Icon Links (No duplicate Home icon) */}
           {variant !== 'minimal' && (
             <nav
               aria-label="Floating navigation"
@@ -360,13 +384,11 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
             >
               {DOCK_SECONDARY_ROUTES.map((key) => {
                 const isActive = activeRouteKey === key;
-                const label = navLabels[key];
-
                 return (
                   <Link
                     key={key}
                     href={toPathname(key)}
-                    aria-label={label}
+                    aria-label={navLabels[key]}
                     aria-current={isActive ? 'page' : undefined}
                     data-dock-item
                     className={`group relative flex h-12 w-12 items-center justify-center rounded-full transition-all duration-300 ${
@@ -376,11 +398,13 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
                     {getRouteIcon(key)}
                     {isActive && (
                       <span
-                        className="absolute top-2 right-2 h-2 w-2 rounded-full bg-coral shadow-[0_0_8px_rgba(232,93,63,0.6)]"
+                        className="absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-coral"
                         aria-hidden="true"
                       />
                     )}
-                    <span className={waterdropTooltipStyle}>{label}</span>
+                    <span className={waterdropTooltipStyle}>
+                      {navLabels[key]}
+                    </span>
                   </Link>
                 );
               })}
@@ -389,51 +413,37 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
 
           <div className="h-px w-7 bg-on-surface/12" aria-hidden="true" />
 
-          {/* Translucent Waterdrop Locale Switcher */}
           {routing.locales.length <= 4 ? (
-            <div
+            <button
+              type="button"
               data-dock-item
-              role="group"
+              onClick={() => {
+                const currentIdx = routing.locales.indexOf(locale);
+                const nextLocale =
+                  routing.locales[(currentIdx + 1) % routing.locales.length] ??
+                  routing.defaultLocale;
+                router.replace(pathname, { locale: nextLocale });
+              }}
               aria-label={t.nav.languageLabel}
-              className="flex flex-col items-center gap-1 rounded-full bg-white/35 backdrop-blur-md p-1 border border-white/60 shadow-[inset_0_1px_2px_rgba(255,255,255,0.85)]"
+              className={`group relative flex h-11 w-11 items-center justify-center rounded-full font-label text-label-md uppercase transition-all duration-300 cursor-pointer ${waterdropInactiveStyle}`}
             >
-              {routing.locales.map((target) => {
-                const isActive = locale === target;
-                return (
-                  <Link
-                    key={target}
-                    href={pathname}
-                    locale={target}
-                    hrefLang={target}
-                    aria-label={`${t.nav.languageLabel}: ${target.toUpperCase()}`}
-                    className={`flex h-7 w-9 items-center justify-center rounded-full font-label text-[11px] font-bold uppercase transition-all duration-200 ${
-                      isActive
-                        ? 'bg-white/90 text-primary border border-white/90 shadow-[0_3px_10px_rgba(37,78,219,0.16),inset_0_1px_2px_rgba(255,255,255,1)]'
-                        : 'text-on-surface/75 hover:text-on-surface hover:bg-white/40'
-                    }`}
-                  >
-                    {target.toUpperCase()}
-                  </Link>
-                );
-              })}
-            </div>
+              <span>{locale.toUpperCase()}</span>
+              <span className={waterdropTooltipStyle}>
+                {t.nav.languageLabel}: {locale.toUpperCase()}
+              </span>
+            </button>
           ) : (
             <button
               type="button"
               data-dock-item
+              onClick={() => scrollTo('#top')}
               aria-label={t.nav.languageLabel}
-              onClick={() => {
-                const idx = routing.locales.indexOf(locale);
-                const next = routing.locales[(idx + 1) % routing.locales.length] as Locale;
-                router.replace(pathname, { locale: next });
-              }}
               className={`flex h-10 w-10 items-center justify-center rounded-full font-label text-label-md uppercase cursor-pointer ${waterdropActiveStyle}`}
             >
               {locale.toUpperCase()}
             </button>
           )}
 
-          {/* Cobalt Waterdrop Primary Action */}
           <button
             type="button"
             data-dock-item
@@ -451,86 +461,68 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
     );
   };
 
-  if (variant === 'hero') {
-    const isMobileScrolled = scrolled;
+  /**
+   * Dedicated mobile & tablet navigation experience (< 1024px):
+   * - Clean single-row header bar that adapts between translucent dark (Hero top) and light frosted glass
+   * - Full-height frosted glass navigation sheet drawer with large 48px touch rows
+   */
+  const renderMobileNav = () => {
+    const isHeroUnscrolled = variant === 'hero' && !scrolled;
 
     return (
-      <>
+      <div className="lg:hidden">
         <header
-          className={`fixed top-0 inset-x-0 z-50 lg:pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-            isMobileScrolled
-              ? 'bg-surface/90 backdrop-blur-xl border-b border-outline-subtle shadow-[0_8px_30px_rgba(20,22,21,0.06)] lg:bg-transparent lg:backdrop-blur-none lg:border-transparent lg:shadow-none'
-              : 'bg-transparent border-b border-transparent'
+          className={`${
+            variant === 'hero' ? 'fixed top-0 inset-x-0' : 'sticky top-0'
+          } z-40 transition-all duration-300 ease-out ${
+            isHeroUnscrolled
+              ? 'bg-transparent border-b border-transparent'
+              : 'bg-surface/92 backdrop-blur-2xl backdrop-saturate-150 border-b border-outline-subtle shadow-[0_8px_28px_rgba(20,22,21,0.06)]'
           }`}
         >
           <div
-            ref={topBarRef}
-            className={`mx-auto flex items-center justify-between gap-4 will-change-transform transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:pointer-events-auto ${
-              isMobileScrolled
-                ? 'max-w-[1280px] px-6 py-3.5 lg:max-w-[1448px] lg:px-16 lg:pt-14 lg:pb-3'
-                : 'max-w-[1448px] px-10 lg:px-16 pt-10 lg:pt-14 pb-3'
+            className={`mx-auto max-w-[1280px] flex items-center justify-between gap-2 transition-all duration-300 ${
+              isHeroUnscrolled ? 'px-5 sm:px-7 pt-5 pb-3' : 'px-4 sm:px-6 py-3'
             }`}
           >
-            <Link href="/" aria-label="HUURBAKEN">
+            <Link
+              href="/"
+              aria-label="HUURBAKEN"
+              className="shrink-0"
+              onClick={() => setMobileOpen(false)}
+            >
               <HuurbakenLogo
-                variant={isMobileScrolled ? 'light' : 'dark'}
-                size={isMobileScrolled ? 'sm' : 'md'}
-                className="lg:hidden"
+                variant={isHeroUnscrolled ? 'dark' : 'light'}
+                size="sm"
               />
-              <HuurbakenLogo variant="dark" size="md" className="hidden lg:inline-flex" />
             </Link>
 
-            <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
-              {NAV_ROUTE_KEYS.filter((k) => k !== 'contact').map((key) => {
-                const isActive = activeRouteKey === key;
-                return (
-                  <Link
-                    key={key}
-                    href={toPathname(key)}
-                    className={`font-label text-label-lg transition-colors duration-300 ${
-                      isMobileScrolled
-                        ? isActive
-                          ? 'text-on-surface lg:text-on-dark'
-                          : 'text-on-surface-muted lg:text-on-dark/85 lg:hover:text-on-dark hover:text-on-surface'
-                        : isActive
-                          ? 'text-on-dark'
-                          : 'text-on-dark/85 hover:text-on-dark'
-                    }`}
-                  >
-                    {navLabels[key]}
-                  </Link>
-                );
-              })}
-            </nav>
+            <div className="flex items-center gap-2 shrink-0">
+              <LanguageSwitcher variant={isHeroUnscrolled ? 'hero' : 'light'} />
 
-            <div className="flex items-center gap-3">
-              <LanguageSwitcher
-                variant={isMobileScrolled ? 'light' : 'hero'}
-                className="hidden sm:inline-flex lg:hidden"
-              />
-              <LanguageSwitcher variant="hero" className="hidden lg:inline-flex" />
-
-              <button
-                type="button"
-                onClick={() => scrollTo('#lead-capture')}
-                className={`hidden sm:inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-label text-label-lg transition-all duration-300 cursor-pointer whitespace-nowrap ${
-                  isMobileScrolled
-                    ? 'bg-on-surface text-on-dark hover:bg-primary lg:bg-surface lg:text-on-surface lg:hover:bg-surface-stone'
-                    : 'bg-surface text-on-surface hover:bg-surface-stone'
-                }`}
-              >
-                <span>{t.nav.ctaHome}</span>
-              </button>
+              {variant !== 'minimal' && (
+                <button
+                  type="button"
+                  onClick={handleMobilePrimaryCta}
+                  className={`hidden md:inline-flex items-center justify-center rounded-full px-4 py-2 font-label text-label-md whitespace-nowrap transition-colors cursor-pointer ${
+                    isHeroUnscrolled
+                      ? 'bg-surface text-on-surface hover:bg-surface-stone'
+                      : 'bg-on-surface text-on-dark hover:bg-primary'
+                  }`}
+                >
+                  {variant === 'hero' ? t.nav.ctaHome : t.nav.ctaSubpage}
+                </button>
+              )}
 
               <button
                 type="button"
                 onClick={() => setMobileOpen((prev) => !prev)}
                 aria-expanded={mobileOpen}
                 aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-                className={`md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-300 cursor-pointer ${
-                  isMobileScrolled
-                    ? 'border-outline-subtle bg-surface text-on-surface'
-                    : 'border-white/25 bg-black/35 text-on-dark backdrop-blur-md'
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-200 cursor-pointer ${
+                  isHeroUnscrolled
+                    ? 'border-white/25 bg-black/35 text-on-dark backdrop-blur-md'
+                    : 'border-outline-subtle bg-surface text-on-surface'
                 }`}
               >
                 {mobileOpen ? (
@@ -541,59 +533,165 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
               </button>
             </div>
           </div>
+        </header>
 
-          {mobileOpen && (
-            <div
-              className={`md:hidden mx-4 mb-4 rounded-xl border p-5 flex flex-col gap-4 transition-all duration-300 ${
-                isMobileScrolled
-                  ? 'border-outline-subtle bg-surface/95 backdrop-blur-xl text-on-surface shadow-lg'
-                  : 'border-white/15 bg-black/85 backdrop-blur-xl text-on-dark'
-              }`}
-            >
-              <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
-                {NAV_ROUTE_KEYS.map((key) => {
-                  const isActive = activeRouteKey === key;
-                  return (
-                    <Link
-                      key={key}
-                      href={toPathname(key)}
-                      onClick={() => setMobileOpen(false)}
-                      className={`font-label text-label-lg py-1 transition-colors duration-state-change ${
-                        isMobileScrolled
-                          ? isActive
-                            ? 'text-on-surface'
-                            : 'text-on-surface-muted'
-                          : 'text-on-dark hover:text-on-dark-muted'
-                      }`}
-                    >
-                      {navLabels[key]}
-                    </Link>
-                  );
-                })}
-              </nav>
-              <div
-                className={`flex items-center justify-between border-t pt-4 ${
-                  isMobileScrolled ? 'border-outline-subtle' : 'border-white/15'
-                }`}
-              >
-                <LanguageSwitcher variant={isMobileScrolled ? 'light' : 'hero'} />
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    scrollTo('#lead-capture');
-                  }}
-                  className={`rounded-full px-5 py-2 font-label text-label-md cursor-pointer ${
-                    isMobileScrolled
-                      ? 'bg-on-surface text-on-dark hover:bg-primary'
-                      : 'bg-surface text-on-surface'
-                  }`}
+        {/* Full-screen Frosted Glass Mobile Sheet Drawer */}
+        {mobileOpen && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation drawer"
+            className="fixed inset-0 z-50 flex flex-col justify-between bg-surface/96 backdrop-blur-2xl backdrop-saturate-150 px-5 pt-4 pb-6 overflow-y-auto"
+          >
+            <div className="flex flex-col gap-6">
+              {/* Sheet Top Bar */}
+              <div className="flex items-center justify-between gap-3 border-b border-outline-subtle pb-4">
+                <Link
+                  href="/"
+                  aria-label="HUURBAKEN"
+                  onClick={() => setMobileOpen(false)}
                 >
-                  {t.nav.ctaHome}
-                </button>
+                  <HuurbakenLogo variant="light" size="sm" />
+                </Link>
+                <div className="flex items-center gap-2">
+                  <LanguageSwitcher variant="light" />
+                  <button
+                    type="button"
+                    onClick={() => setMobileOpen(false)}
+                    aria-label={t.nav.closeMenu}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-subtle bg-surface-stone text-on-surface cursor-pointer"
+                  >
+                    <CloseIcon className="text-title-lg" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Large Touch-Friendly Route Rows */}
+              {variant !== 'minimal' && (
+                <nav
+                  aria-label="Mobile navigation"
+                  className="flex flex-col gap-2"
+                >
+                  {NAV_ROUTE_KEYS.map((key) => {
+                    const isActive = activeRouteKey === key;
+                    return (
+                      <Link
+                        key={key}
+                        href={toPathname(key)}
+                        onClick={() => setMobileOpen(false)}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`flex items-center justify-between rounded-2xl border px-4 py-3.5 transition-colors ${
+                          isActive
+                            ? 'border-primary/25 bg-surface-stone text-on-surface shadow-[0_4px_14px_rgba(37,78,219,0.08)]'
+                            : 'border-transparent bg-surface text-on-surface-muted hover:bg-surface-stone/70 hover:text-on-surface'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3.5">
+                          <span
+                            className={`flex h-9 w-9 items-center justify-center rounded-full border ${
+                              isActive
+                                ? 'border-primary/30 bg-surface text-primary'
+                                : 'border-outline-subtle bg-surface-stone text-on-surface-muted'
+                            }`}
+                          >
+                            {getRouteIcon(key)}
+                          </span>
+                          <span className="font-title text-title-md text-on-surface">
+                            {navLabels[key]}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          {isActive && (
+                            <span
+                              className="h-2 w-2 rounded-full bg-coral"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <ArrowForwardIcon className="text-title-md text-on-surface-muted" />
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </nav>
+              )}
+            </div>
+
+            {/* Bottom Action Stack */}
+            <div className="flex flex-col gap-3 border-t border-outline-subtle pt-5 mt-6">
+              <button
+                type="button"
+                onClick={handleMobilePrimaryCta}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 font-label text-label-lg text-on-primary hover:bg-primary-hover transition-colors cursor-pointer"
+              >
+                <span>
+                  {variant === 'hero' ? t.nav.ctaHome : t.nav.ctaSubpage}
+                </span>
+                <ArrowForwardIcon className="text-title-md" />
+              </button>
+
+              <div className="flex items-center justify-between px-1 pt-1">
+                <Link
+                  href="/privacy"
+                  onClick={() => setMobileOpen(false)}
+                  className="font-body text-body-sm text-on-surface-muted hover:text-on-surface"
+                >
+                  {t.footer.privacyLabel}
+                </Link>
+                <span className="font-body text-body-sm text-on-surface-muted">
+                  {t.footer.cities}
+                </span>
               </div>
             </div>
-          )}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  if (variant === 'hero') {
+    return (
+      <>
+        {renderMobileNav()}
+
+        {/* Desktop Hero Transparent Header + Liquid Dock */}
+        <header className="hidden lg:block fixed top-0 inset-x-0 z-50 pointer-events-none">
+          <div
+            ref={topBarRef}
+            className="mx-auto max-w-[1448px] px-16 pt-14 pb-3 flex items-center justify-between gap-4 will-change-transform pointer-events-auto"
+          >
+            <Link href="/" aria-label="HUURBAKEN">
+              <HuurbakenLogo variant="dark" size="md" />
+            </Link>
+
+            <nav aria-label="Primary navigation" className="flex items-center gap-8">
+              {NAV_ROUTE_KEYS.filter((k) => k !== 'contact').map((key) => {
+                const isActive = activeRouteKey === key;
+                return (
+                  <Link
+                    key={key}
+                    href={toPathname(key)}
+                    className={`font-label text-label-lg transition-colors duration-300 ${
+                      isActive ? 'text-on-dark' : 'text-on-dark/85 hover:text-on-dark'
+                    }`}
+                  >
+                    {navLabels[key]}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="flex items-center gap-3">
+              <LanguageSwitcher variant="hero" />
+
+              <button
+                type="button"
+                onClick={() => scrollTo('#lead-capture')}
+                className="inline-flex items-center gap-2 rounded-full bg-surface text-on-surface hover:bg-surface-stone px-5 py-2.5 font-label text-label-lg transition-all duration-300 cursor-pointer whitespace-nowrap"
+              >
+                <span>{t.nav.ctaHome}</span>
+              </button>
+            </div>
+          </div>
         </header>
 
         {renderDesktopRightDock()}
@@ -603,25 +701,20 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
 
   return (
     <>
-      <header
-        className={`sticky top-0 lg:relative z-40 border-b border-outline-subtle transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-          scrolled
-            ? 'bg-surface/88 backdrop-blur-xl shadow-[0_8px_28px_rgba(20,22,21,0.06)] lg:bg-surface lg:backdrop-blur-none lg:shadow-none'
-            : 'bg-surface/95 backdrop-blur-md shadow-none'
-        }`}
-      >
+      {renderMobileNav()}
+
+      {/* Desktop Subpage Top Header + Liquid Dock */}
+      <header className="hidden lg:block relative z-40 border-b border-outline-subtle bg-surface">
         <div
           ref={topBarRef}
-          className={`mx-auto max-w-[1280px] px-6 lg:px-12 flex items-center justify-between gap-6 will-change-transform transition-[padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-            scrolled ? 'py-3 lg:py-4' : 'py-4'
-          }`}
+          className="mx-auto max-w-[1280px] px-12 py-4 flex items-center justify-between gap-6 will-change-transform"
         >
           <Link href="/" aria-label="HUURBAKEN">
             <HuurbakenLogo variant="light" size="sm" />
           </Link>
 
           {variant !== 'minimal' && (
-            <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
+            <nav aria-label="Primary navigation" className="flex items-center gap-8">
               {NAV_ROUTE_KEYS.map((key) => {
                 const isActive = activeRouteKey === key;
                 return (
@@ -642,62 +735,16 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
           )}
 
           <div className="flex items-center gap-3">
-            <LanguageSwitcher variant="light" className="hidden sm:inline-flex" />
+            <LanguageSwitcher variant="light" />
 
             <Link
               href="/contact"
-              className="hidden sm:inline-flex items-center justify-center rounded-full bg-on-surface px-5 py-2.5 font-label text-label-lg text-on-dark hover:bg-primary transition-colors duration-state-change whitespace-nowrap"
+              className="inline-flex items-center justify-center rounded-full bg-on-surface px-5 py-2.5 font-label text-label-lg text-on-dark hover:bg-primary transition-colors duration-state-change whitespace-nowrap"
             >
               {t.nav.ctaSubpage}
             </Link>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-expanded={mobileOpen}
-              aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-subtle bg-surface text-on-surface cursor-pointer"
-            >
-              {mobileOpen ? (
-                <CloseIcon className="text-title-lg" />
-              ) : (
-                <MenuIcon className="text-title-lg" />
-              )}
-            </button>
           </div>
         </div>
-
-        {mobileOpen && (
-          <div className="md:hidden border-t border-outline-subtle bg-surface/95 backdrop-blur-xl px-6 py-5 flex flex-col gap-4">
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
-              {NAV_ROUTE_KEYS.map((key) => {
-                const isActive = activeRouteKey === key;
-                return (
-                  <Link
-                    key={key}
-                    href={toPathname(key)}
-                    onClick={() => setMobileOpen(false)}
-                    className={`font-label text-label-lg py-1 ${
-                      isActive ? 'text-on-surface' : 'text-on-surface-muted'
-                    }`}
-                  >
-                    {navLabels[key]}
-                  </Link>
-                );
-              })}
-            </nav>
-            <div className="flex items-center justify-between border-t border-outline-subtle pt-4">
-              <LanguageSwitcher variant="light" />
-              <Link
-                href="/contact"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-full bg-on-surface px-5 py-2.5 font-label text-label-md text-on-dark hover:bg-primary"
-              >
-                {t.nav.ctaSubpage}
-              </Link>
-            </div>
-          </div>
-        )}
       </header>
 
       {renderDesktopRightDock()}

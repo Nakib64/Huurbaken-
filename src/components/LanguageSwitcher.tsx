@@ -49,11 +49,16 @@ export function LanguageSwitcher({
     );
   }
 
+  const hasCustomDisplay = /\b(?:hidden|flex|inline-flex|block|inline-block|grid)\b/.test(
+    className,
+  );
+  const displayClass = hasCustomDisplay ? '' : 'inline-flex';
+
   return (
     <div
       role="group"
       aria-label={t.nav.languageLabel}
-      className={`inline-flex items-center rounded-full p-0.5 ${containerStyle} ${className}`.trim()}
+      className={`${displayClass} items-center rounded-full p-0.5 ${containerStyle} ${className}`.trim()}
     >
       {routing.locales.map((target) => {
         const isActive = locale === target;

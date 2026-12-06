@@ -228,19 +228,19 @@ export function AssessmentForm() {
     'w-full rounded-md border border-outline-subtle bg-surface px-4 py-3 font-body text-body-md text-on-surface focus:border-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change';
 
   return (
-    <div className="lg:col-span-8 rounded-2xl border border-outline-subtle bg-surface p-8 lg:p-12 flex flex-col gap-8">
+    <div className="lg:col-span-8 rounded-2xl border border-outline-subtle bg-surface p-5 sm:p-8 lg:p-12 flex flex-col gap-6 sm:gap-8">
       {/* Mode Switcher Pill */}
       <div
         role="tablist"
         aria-label="Inquiry mode"
-        className="inline-flex rounded-full bg-surface-stone p-1 border border-outline-subtle self-start"
+        className="flex flex-col sm:inline-flex sm:flex-row w-full sm:w-auto rounded-2xl sm:rounded-full bg-surface-stone p-1 border border-outline-subtle sm:self-start gap-1 sm:gap-0"
       >
         <button
           type="button"
           role="tab"
           aria-selected={mode === 'quick'}
           onClick={() => setMode('quick')}
-          className={`rounded-full px-5 py-2 font-label text-label-md transition-colors duration-state-change cursor-pointer ${
+          className={`rounded-xl sm:rounded-full px-4 sm:px-5 py-2.5 sm:py-2 font-label text-label-md text-center transition-colors duration-state-change cursor-pointer ${
             mode === 'quick'
               ? 'bg-on-surface text-on-dark'
               : 'text-on-surface-muted hover:text-on-surface'
@@ -253,7 +253,7 @@ export function AssessmentForm() {
           role="tab"
           aria-selected={mode === 'full'}
           onClick={() => setMode('full')}
-          className={`rounded-full px-5 py-2 font-label text-label-md transition-colors duration-state-change cursor-pointer ${
+          className={`rounded-xl sm:rounded-full px-4 sm:px-5 py-2.5 sm:py-2 font-label text-label-md text-center transition-colors duration-state-change cursor-pointer ${
             mode === 'full'
               ? 'bg-on-surface text-on-dark'
               : 'text-on-surface-muted hover:text-on-surface'

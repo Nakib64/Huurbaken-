@@ -290,12 +290,12 @@ export function QuickCallbackForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-label text-label-lg text-on-primary hover:bg-primary-hover disabled:opacity-65 transition-colors duration-state-change cursor-pointer"
+        className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 sm:px-6 py-3.5 font-label text-label-md sm:text-label-lg text-on-primary hover:bg-primary-hover disabled:opacity-65 transition-colors duration-state-change cursor-pointer"
       >
         <span>
           {isSubmitting ? t.quickForm.submittingLabel : t.quickForm.submitLabel}
         </span>
-        <ArrowForwardIcon className="text-title-md" />
+        <ArrowForwardIcon className="text-title-md shrink-0" />
       </button>
     </form>
   );

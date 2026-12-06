@@ -4,8 +4,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { useI18n } from '@/i18n/useI18n';
 import { animateFocusSwap, useLuxuryMotion } from '@/lib/useLuxuryMotion';
-import { ExpandMoreIcon } from '../Icons';
 import { Footer } from '../Footer';
+import { ArrowForwardIcon, ExpandMoreIcon } from '../Icons';
 import { Navbar } from '../Navbar';
 import { QuickCallbackForm } from '../QuickCallbackForm';
 import { RegionalScopeShowcase } from '../RegionalScopeShowcase';
@@ -26,6 +26,7 @@ export function HomeView() {
 
   const pageRef = useRef<HTMLDivElement>(null);
   const processCaptionRef = useRef<HTMLDivElement>(null);
+  const mobileProcessCaptionRef = useRef<HTMLDivElement>(null);
   const didMountStepRef = useRef(false);
 
   useLuxuryMotion(pageRef);
@@ -35,7 +36,11 @@ export function HomeView() {
       didMountStepRef.current = true;
       return;
     }
-    animateFocusSwap(processCaptionRef.current);
+    const isDesktop =
+      typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches;
+    animateFocusSwap(
+      isDesktop ? processCaptionRef.current : mobileProcessCaptionRef.current,
+    );
   }, [activeStep]);
 
   const currentStep = t.home.processSteps[activeStep] ?? t.home.processSteps[0];
@@ -50,10 +55,10 @@ export function HomeView() {
       <Navbar variant="hero" />
 
       {/* 1. HERO: Full-bleed rounded-edge architectural facade */}
-      <section className="p-4 lg:p-6 bg-surface">
+      <section className="p-2.5 sm:p-4 lg:p-6 bg-surface">
         <div
           data-hero-frame
-          className="relative mx-auto max-w-[1400px] min-h-[760px] lg:min-h-[820px] overflow-hidden rounded-2xl border border-outline-subtle flex flex-col justify-between will-change-transform"
+          className="relative mx-auto max-w-[1400px] min-h-[580px] h-[calc(100svh-20px)] max-h-[760px] lg:h-auto lg:min-h-[820px] lg:max-h-none overflow-hidden rounded-2xl border border-outline-subtle flex flex-col justify-between will-change-transform"
         >
           <img
             data-hero-bg
@@ -62,43 +67,43 @@ export function HomeView() {
             className="absolute inset-0 h-full w-full object-cover will-change-transform"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/65"
+            className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-black/75"
             aria-hidden="true"
           />
 
-          {/* Top spacer matching transparent fixed hero header height */}
-          <div className="h-20 lg:h-24 shrink-0" aria-hidden="true" />
+          {/* Top spacer matching fixed hero header height */}
+          <div className="h-16 sm:h-20 lg:h-24 shrink-0" aria-hidden="true" />
 
           {/* Top-left crisp white headline */}
-          <div className="relative z-10 px-6 lg:px-10 pt-12 pb-16 max-w-2xl">
+          <div className="relative z-10 px-5 sm:px-8 lg:px-10 pt-4 sm:pt-8 lg:pt-12 pb-6 lg:pb-16 max-w-2xl">
             <h1
               data-hero-focus
-              className="font-display text-display-mobile lg:text-display text-on-dark text-balance"
+              className="font-display text-display-mobile sm:text-[42px] sm:leading-[48px] lg:text-display text-on-dark text-balance"
             >
               {t.home.heroTitle}
             </h1>
           </div>
 
-          {/* Bottom Row: Frosted Preview Card (left) + Oversized Cropped Wordmark (right) */}
-          <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8 px-6 lg:px-10 pt-8">
+          {/* Bottom Row: Frosted Preview Card + Responsive Oversized Wordmark */}
+          <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-end justify-between gap-4 sm:gap-6 lg:gap-8 px-5 sm:px-8 lg:px-10 pt-4">
             <button
               type="button"
               data-hero-float
               onClick={() => scrollTo('#lead-capture')}
-              className="mb-6 lg:mb-10 inline-flex items-center gap-4 rounded-xl backdrop-blur-xl bg-black/45 border border-white/15 p-3 pr-5 text-left text-on-dark hover:bg-black/60 transition-colors duration-state-change cursor-pointer"
+              className="mb-1 sm:mb-4 lg:mb-10 inline-flex items-center gap-3.5 sm:gap-4 rounded-xl backdrop-blur-xl bg-black/50 border border-white/15 p-2.5 sm:p-3 pr-4 sm:pr-5 text-left text-on-dark hover:bg-black/65 transition-colors duration-state-change cursor-pointer max-w-full"
             >
               <img
                 src="/images/gruenderzeit-facade.webp"
                 alt={t.home.heroThumbAlt}
-                className="h-14 w-14 rounded-lg object-cover shrink-0"
+                className="h-11 w-11 sm:h-14 sm:w-14 rounded-lg object-cover shrink-0"
               />
-              <div className="flex flex-col gap-0.5">
+              <div className="flex flex-col gap-0.5 min-w-0">
                 <div className="inline-flex items-center gap-1.5">
                   <span
-                    className="h-1.5 w-1.5 rounded-full bg-coral"
+                    className="h-1.5 w-1.5 rounded-full bg-coral shrink-0"
                     aria-hidden="true"
                   />
-                  <span className="font-label text-label-sm uppercase text-on-dark-muted">
+                  <span className="font-label text-label-sm uppercase text-on-dark-muted truncate">
                     {t.home.heroCardEyebrow}
                   </span>
                 </div>
@@ -108,10 +113,10 @@ export function HomeView() {
               </div>
             </button>
 
-            <div className="overflow-hidden select-none leading-none -mb-3 lg:-mb-5">
+            <div className="w-full lg:w-auto overflow-hidden select-none leading-none -mb-2 sm:-mb-3 lg:-mb-5">
               <span
                 data-hero-float
-                className="block font-display font-extrabold tracking-tight text-on-dark/95 text-[60px] sm:text-[108px] lg:text-[148px] leading-none will-change-transform"
+                className="block font-display font-extrabold tracking-tight text-on-dark/95 text-[clamp(42px,13.5vw,62px)] sm:text-[104px] lg:text-[148px] leading-none will-change-transform"
               >
                 {t.home.heroWordmark}
               </span>
@@ -121,8 +126,8 @@ export function HomeView() {
       </section>
 
       {/* 2. CENTERED STATEMENT (#FFFFFF) */}
-      <section id="approach" className="bg-surface py-24 lg:py-32 px-6">
-        <div className="mx-auto max-w-3xl text-center flex flex-col items-center gap-6">
+      <section id="approach" className="bg-surface py-16 sm:py-24 lg:py-32 px-5 sm:px-6">
+        <div className="mx-auto max-w-3xl text-center flex flex-col items-center gap-5 lg:gap-6">
           <span
             data-reveal-focus
             className="font-label text-label-sm uppercase text-on-surface-muted"
@@ -131,7 +136,7 @@ export function HomeView() {
           </span>
           <h2
             data-word-scrub
-            className="font-headline text-headline-md lg:text-headline-lg text-[#C4C2BC] motion-reduce:text-on-surface font-bold text-balance"
+            className="font-headline text-[23px] leading-[31px] sm:text-headline-md lg:text-headline-lg text-[#C4C2BC] motion-reduce:text-on-surface font-bold text-balance"
           >
             {t.home.approachStatement.split(/(\s+)/).map((token, idx) =>
               /^\s+$/.test(token) ? (
@@ -154,8 +159,8 @@ export function HomeView() {
       </section>
 
       {/* 3. 4-CARD ROW ("Every property, regardless of scale") */}
-      <section className="bg-surface pb-24 lg:pb-32 px-6 lg:px-12">
-        <div className="mx-auto max-w-[1280px] flex flex-col gap-10">
+      <section className="bg-surface pb-16 sm:pb-24 lg:pb-32 px-5 sm:px-6 lg:px-12">
+        <div className="mx-auto max-w-[1280px] flex flex-col gap-7 lg:gap-10">
           <h2
             data-reveal-focus
             className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
@@ -165,30 +170,35 @@ export function HomeView() {
 
           <div
             data-stagger-group
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 items-stretch"
           >
             {t.home.scaleCards.map((card, idx) => (
               <article
                 key={card.num}
                 data-stagger-item
-                className="rounded-xl border border-outline-subtle bg-surface p-7 min-h-[280px] flex flex-col justify-between gap-12 transition-colors duration-state-change hover:border-outline"
+                className="rounded-xl border border-outline-subtle bg-surface p-5 sm:p-6 lg:p-7 min-h-0 lg:min-h-[280px] flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-4 sm:gap-8 lg:gap-12 transition-colors duration-state-change hover:border-outline"
               >
-                <div className="flex items-start justify-between">
+                <div className="flex items-center sm:items-start justify-between shrink-0 sm:w-full">
                   <img
                     src={SCALE_IMAGES[idx] ?? SCALE_IMAGES[0]}
                     alt={card.imageAlt}
-                    className={`h-14 w-14 rounded-full object-cover border border-outline-subtle ${
+                    className={`h-12 w-12 sm:h-14 sm:w-14 rounded-full object-cover border border-outline-subtle ${
                       idx === 3 ? 'object-bottom' : 'object-center'
                     }`}
                   />
-                  <span className="font-label text-label-sm text-on-surface-muted tabular-nums">
+                  <span className="hidden sm:inline font-label text-label-sm text-on-surface-muted tabular-nums">
                     {card.num}
                   </span>
                 </div>
-                <div className="flex flex-col gap-1.5">
-                  <h3 className="font-title text-title-lg text-on-surface">
-                    {card.title}
-                  </h3>
+                <div className="flex flex-col gap-1 min-w-0 flex-1 sm:flex-initial">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-title text-title-md sm:text-title-lg text-on-surface">
+                      {card.title}
+                    </h3>
+                    <span className="sm:hidden font-label text-label-sm text-on-surface-muted tabular-nums shrink-0">
+                      {card.num}
+                    </span>
+                  </div>
                   <p className="font-body text-body-sm text-on-surface-muted">
                     {card.subtitle}
                   </p>
@@ -199,21 +209,92 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* 4. FROSTED SPLIT PROCESS BANNER */}
+      {/* 4. PROCESS BANNER: Mobile-first interactive version (< 1024px) + Frosted Split (>= 1024px) */}
       <section id="process" className="px-4 lg:px-6 bg-surface">
-        <div className="relative mx-auto max-w-[1400px] min-h-[580px] overflow-hidden rounded-2xl border border-outline-subtle grid grid-cols-1 lg:grid-cols-2">
+        {/* Mobile Version (< 1024px): Architectural Photo Header + Pill Selector + Full-Width Caption */}
+        <div className="lg:hidden mx-auto max-w-[1400px] overflow-hidden rounded-2xl border border-outline-subtle bg-[#141615] text-on-dark">
+          <div className="relative h-44 sm:h-56 w-full overflow-hidden">
+            <img
+              src="/images/gruenderzeit-facade.webp"
+              alt={t.home.processImageAlt}
+              className="h-full w-full object-cover"
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#141615]"
+              aria-hidden="true"
+            />
+            <span className="absolute top-4 left-4 rounded-full bg-black/55 backdrop-blur-md border border-white/15 px-3 py-1 font-label text-label-sm uppercase text-on-dark">
+              {t.home.processEyebrow}
+            </span>
+          </div>
+
+          <div className="p-5 sm:p-7 flex flex-col gap-5">
+            <div className="-mx-5 sm:-mx-7 px-5 sm:px-7 flex items-center gap-2 overflow-x-auto no-scrollbar">
+              {t.home.processSteps.map((step, idx) => {
+                const isActive = activeStep === idx;
+                return (
+                  <button
+                    key={step.word}
+                    type="button"
+                    onClick={() => setActiveStep(idx)}
+                    className={`shrink-0 rounded-full px-4 py-2 font-title text-title-md transition-colors cursor-pointer whitespace-nowrap ${
+                      isActive
+                        ? 'bg-surface text-on-surface'
+                        : 'border border-white/15 bg-white/[0.06] text-on-dark/80 hover:text-on-dark'
+                    }`}
+                  >
+                    {step.word}
+                  </button>
+                );
+              })}
+            </div>
+
+            {currentStep && (
+              <div
+                ref={mobileProcessCaptionRef}
+                className="rounded-xl bg-white/[0.06] border border-white/15 p-5 flex flex-col gap-4"
+              >
+                <div className="flex flex-col gap-1.5">
+                  <div className="inline-flex items-center gap-2">
+                    <span
+                      className="h-1.5 w-1.5 rounded-full bg-coral shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className="font-label text-label-sm uppercase text-on-dark tabular-nums">
+                      {currentStep.tag}
+                    </span>
+                  </div>
+                  <p className="font-body text-body-md text-on-dark">
+                    {currentStep.text}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => scrollTo('#lead-capture')}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-surface px-5 py-3 font-label text-label-md text-on-surface hover:bg-surface-stone transition-colors cursor-pointer"
+                >
+                  <span>{t.home.processStartCta}</span>
+                  <ArrowForwardIcon className="text-title-md" />
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Desktop Version (>= 1024px) */}
+        <div className="hidden lg:grid relative mx-auto max-w-[1400px] min-h-[580px] overflow-hidden rounded-2xl border border-outline-subtle grid-cols-2">
           <img
             data-parallax-img
             src="/images/gruenderzeit-facade.webp"
             alt={t.home.processImageAlt}
             className="absolute inset-0 h-full w-full object-cover will-change-transform"
           />
-          <div className="hidden lg:block" aria-hidden="true" />
+          <div aria-hidden="true" />
 
-          {/* Right 50% Dark Frosted Panel */}
           <div
             data-float-panel
-            className="relative z-10 backdrop-blur-xl bg-black/70 border-l border-white/15 p-8 lg:p-14 flex flex-col justify-between gap-10 text-on-dark"
+            className="relative z-10 backdrop-blur-xl bg-black/70 border-l border-white/15 p-14 flex flex-col justify-between gap-10 text-on-dark"
           >
             <div className="flex flex-col gap-3">
               <span className="font-label text-label-sm uppercase text-on-dark">
@@ -276,11 +357,11 @@ export function HomeView() {
       <RegionalScopeShowcase onSelectRegion={handleSelectRegionForLead} />
 
       {/* 6. ASYMMETRIC SPLIT ("A calmer way to sell") */}
-      <section className="bg-surface py-24 lg:py-32 px-6 lg:px-12">
-        <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="bg-surface py-16 sm:py-24 lg:py-32 px-5 sm:px-6 lg:px-12">
+        <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div
             data-reveal-focus
-            className="lg:col-span-5 flex flex-col items-center text-center gap-8 px-4"
+            className="lg:col-span-5 flex flex-col items-center text-center gap-5 sm:gap-7 lg:gap-8 px-2 sm:px-4"
           >
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
               {t.home.splitTitle}
@@ -288,7 +369,7 @@ export function HomeView() {
             <img
               src="/images/apartment-interior.webp"
               alt={t.home.splitCircleAlt}
-              className="h-44 w-44 rounded-full object-cover border border-outline-subtle"
+              className="h-28 w-28 sm:h-36 sm:w-36 lg:h-44 lg:w-44 rounded-full object-cover border border-outline-subtle"
             />
             <p className="font-body text-body-md text-on-surface-muted max-w-sm">
               {t.home.splitBody}
@@ -307,7 +388,7 @@ export function HomeView() {
                 data-parallax-img
                 src="/images/apartment-interior.webp"
                 alt={t.home.splitTallAlt}
-                className="h-[420px] lg:h-[580px] w-full object-cover will-change-transform"
+                className="h-[260px] sm:h-[380px] lg:h-[580px] w-full object-cover will-change-transform"
               />
             </div>
           </div>
@@ -315,8 +396,8 @@ export function HomeView() {
       </section>
 
       {/* 7. 4-COLUMN TABULAR METRICS */}
-      <section className="bg-surface-stone border-y border-outline-subtle py-24 px-6 lg:px-12">
-        <div className="mx-auto max-w-[1280px] flex flex-col items-center gap-14">
+      <section className="bg-surface-stone border-y border-outline-subtle py-14 sm:py-20 lg:py-24 px-5 sm:px-6 lg:px-12">
+        <div className="mx-auto max-w-[1280px] flex flex-col items-center gap-9 lg:gap-14">
           <span
             data-reveal-focus
             className="font-label text-label-sm uppercase text-on-surface-muted"
@@ -325,17 +406,17 @@ export function HomeView() {
           </span>
           <div
             data-stagger-group
-            className="w-full grid grid-cols-2 lg:grid-cols-4 gap-10 text-center"
+            className="w-full grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-10 text-center"
           >
             {t.home.metrics.map((metric) => (
               <div
                 key={metric.label}
                 data-stagger-item
-                className="flex flex-col items-center gap-2"
+                className="flex flex-col items-center gap-1.5 sm:gap-2"
               >
                 <span
                   data-counter={metric.value}
-                  className="font-display text-headline-lg lg:text-display text-on-surface tabular-nums"
+                  className="font-display text-[30px] leading-[36px] sm:text-headline-lg lg:text-display text-on-surface tabular-nums"
                 >
                   {metric.value}
                 </span>
@@ -349,8 +430,8 @@ export function HomeView() {
       </section>
 
       {/* 8. CENTERED FAQ */}
-      <section id="faq" className="bg-surface py-24 lg:py-32 px-6">
-        <div className="mx-auto max-w-3xl flex flex-col gap-12">
+      <section id="faq" className="bg-surface py-16 sm:py-24 lg:py-32 px-5 sm:px-6">
+        <div className="mx-auto max-w-3xl flex flex-col gap-8 lg:gap-12">
           <h2
             data-reveal-focus
             className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-center"
@@ -366,14 +447,14 @@ export function HomeView() {
               <details
                 key={item.question}
                 data-stagger-item
-                className="group py-6"
+                className="group py-5 lg:py-6"
                 open={idx === 0}
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-md sm:text-title-lg text-on-surface">
                   <span>{item.question}</span>
-                  <ExpandMoreIcon className="text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" />
+                  <ExpandMoreIcon className="text-title-lg text-on-surface-muted shrink-0 group-open:rotate-180 transition-transform duration-state-change" />
                 </summary>
-                <p className="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+                <p className="pt-3 pr-2 sm:pr-8 font-body text-body-md text-on-surface-muted">
                   {item.answer}
                 </p>
               </details>
@@ -382,21 +463,59 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* 9. BOTTOM FROSTED CTA / LEAD CAPTURE */}
+      {/* 9. BOTTOM CTA / LEAD CAPTURE: Mobile gallery card (< 1024px) + Desktop frosted split (>= 1024px) */}
       <section id="lead-capture" className="px-4 lg:px-6 bg-surface">
-        <div className="relative mx-auto max-w-[1400px] min-h-[600px] overflow-hidden rounded-2xl border border-outline-subtle grid grid-cols-1 lg:grid-cols-2">
+        {/* Mobile Card (< 1024px) */}
+        <div className="lg:hidden mx-auto max-w-[1400px] overflow-hidden rounded-2xl border border-outline-subtle bg-[#161817] text-on-dark">
+          <div className="relative h-44 sm:h-52 w-full overflow-hidden">
+            <img
+              src="/images/multifamily-rhineland.webp"
+              alt={t.home.bottomCtaImageAlt}
+              className="h-full w-full object-cover object-[center_75%]"
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-[#161817]"
+              aria-hidden="true"
+            />
+          </div>
+
+          <div className="p-5 sm:p-8 flex flex-col gap-5">
+            <div className="flex flex-col gap-2">
+              <div className="inline-flex items-center gap-2">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-coral"
+                  aria-hidden="true"
+                />
+                <span className="font-label text-label-sm uppercase text-on-dark-muted">
+                  {t.home.bottomCtaEyebrow}
+                </span>
+              </div>
+              <h2 className="font-headline text-headline-lg-mobile text-on-dark">
+                {t.home.bottomCtaTitle}
+              </h2>
+            </div>
+
+            <QuickCallbackForm
+              showPropertyType
+              prefilledCity={prefilledCity}
+              idPrefix="home-lead-mobile"
+            />
+          </div>
+        </div>
+
+        {/* Desktop 50/50 Frosted Split (>= 1024px) */}
+        <div className="hidden lg:grid relative mx-auto max-w-[1400px] min-h-[600px] overflow-hidden rounded-2xl border border-outline-subtle grid-cols-2">
           <img
             data-parallax-img
             src="/images/multifamily-rhineland.webp"
             alt={t.home.bottomCtaImageAlt}
             className="absolute inset-0 h-full w-full object-cover object-[center_75%] will-change-transform"
           />
-          <div className="hidden lg:block" aria-hidden="true" />
+          <div aria-hidden="true" />
 
-          {/* Right 50% Dark Frosted Blur Panel with Quick Callback Form */}
           <div
             data-float-panel
-            className="relative z-10 backdrop-blur-xl bg-black/55 border-l border-white/15 p-8 lg:p-14 flex flex-col justify-center gap-6 text-on-dark"
+            className="relative z-10 backdrop-blur-xl bg-black/55 border-l border-white/15 p-14 flex flex-col justify-center gap-6 text-on-dark"
           >
             <div className="flex flex-col gap-2">
               <div className="inline-flex items-center gap-2">
@@ -408,7 +527,7 @@ export function HomeView() {
                   {t.home.bottomCtaEyebrow}
                 </span>
               </div>
-              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-dark">
+              <h2 className="font-headline text-headline-lg text-on-dark">
                 {t.home.bottomCtaTitle}
               </h2>
             </div>

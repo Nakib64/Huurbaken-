@@ -16,12 +16,12 @@ export function Footer({ topBorder = true }: FooterProps) {
   return (
     <footer
       className={`bg-surface ${
-        topBorder ? 'border-t border-outline-subtle pt-16' : 'pt-20'
-      } pb-12 px-6 lg:px-12`}
+        topBorder ? 'border-t border-outline-subtle pt-12 lg:pt-16' : 'pt-14 lg:pt-20'
+      } pb-10 lg:pb-12 px-5 sm:px-6 lg:px-12`}
     >
-      <div className="mx-auto max-w-[1280px] flex flex-col gap-12 lg:gap-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-5 flex flex-col gap-4 items-start">
+      <div className="mx-auto max-w-[1280px] flex flex-col gap-10 lg:gap-16">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+          <div className="col-span-2 lg:col-span-5 flex flex-col gap-4 items-start">
             <Link href="/" aria-label="HUURBAKEN">
               <HuurbakenLogo variant="light" size="sm" />
             </Link>
@@ -91,7 +91,7 @@ export function Footer({ topBorder = true }: FooterProps) {
             </Link>
           </div>
 
-          <div className="lg:col-span-2 flex flex-col gap-3">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-2 flex flex-col gap-3">
             <span className="font-label text-label-sm uppercase text-on-surface-muted">
               {t.footer.legalHeading}
             </span>
