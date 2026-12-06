@@ -1,10 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useI18n } from '@/i18n/I18nProvider';
-import { getRouteKeyFromPath, type RouteKey } from '@/lib/routes';
+import { Link } from '@/i18n/navigation';
+import type { RouteKey } from '@/i18n/routing';
+import { useI18n } from '@/i18n/useI18n';
 import { HuurbakenLogo } from './HuurbakenLogo';
 import { CloseIcon, MenuIcon } from './Icons';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -23,9 +22,7 @@ const NAV_ROUTE_KEYS: readonly RouteKey[] = [
 ] as const;
 
 export function Navbar({ variant = 'subpage' }: NavbarProps) {
-  const { t, toRoute } = useI18n();
-  const pathname = usePathname() || '/';
-  const activeKey = getRouteKeyFromPath(pathname);
+  const { t, activeRouteKey, toPathname } = useI18n();
   const { scrollTo } = useSmoothScroll();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -42,17 +39,17 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
     return (
       <header className="relative z-20 px-6 lg:px-10 pt-6 lg:pt-8">
         <div className="flex items-center justify-between gap-4">
-          <Link href={toRoute('home')} aria-label="HUURBAKEN">
+          <Link href="/" aria-label="HUURBAKEN">
             <HuurbakenLogo variant="dark" />
           </Link>
 
           <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
             {NAV_ROUTE_KEYS.filter((k) => k !== 'contact').map((key) => {
-              const isActive = activeKey === key;
+              const isActive = activeRouteKey === key;
               return (
                 <Link
                   key={key}
-                  href={toRoute(key)}
+                  href={toPathname(key)}
                   className={`font-label text-label-lg transition-opacity duration-state-change ${
                     isActive
                       ? 'text-on-dark'
@@ -98,7 +95,7 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
               {NAV_ROUTE_KEYS.map((key) => (
                 <Link
                   key={key}
-                  href={toRoute(key)}
+                  href={toPathname(key)}
                   onClick={() => setMobileOpen(false)}
                   className="font-label text-label-lg py-1 text-on-dark hover:text-on-dark-muted"
                 >
@@ -128,18 +125,18 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
   return (
     <header className="sticky top-0 z-50 bg-surface/95 backdrop-blur-md border-b border-outline-subtle">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-12 py-4 flex items-center justify-between gap-6">
-        <Link href={toRoute('home')} aria-label="HUURBAKEN">
+        <Link href="/" aria-label="HUURBAKEN">
           <HuurbakenLogo variant="light" size="sm" />
         </Link>
 
         {variant !== 'minimal' && (
           <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
             {NAV_ROUTE_KEYS.map((key) => {
-              const isActive = activeKey === key;
+              const isActive = activeRouteKey === key;
               return (
                 <Link
                   key={key}
-                  href={toRoute(key)}
+                  href={toPathname(key)}
                   className={`font-label text-label-lg transition-colors duration-state-change ${
                     isActive
                       ? 'text-on-surface'
@@ -157,7 +154,7 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
           <LanguageSwitcher variant="light" className="hidden sm:inline-flex" />
 
           <Link
-            href={toRoute('contact')}
+            href="/contact"
             className="hidden sm:inline-flex items-center justify-center rounded-full bg-on-surface px-5 py-2.5 font-label text-label-lg text-on-dark hover:bg-primary transition-colors duration-state-change whitespace-nowrap"
           >
             {t.nav.ctaSubpage}
@@ -183,11 +180,11 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
         <div className="md:hidden border-t border-outline-subtle bg-surface px-6 py-5 flex flex-col gap-4">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
             {NAV_ROUTE_KEYS.map((key) => {
-              const isActive = activeKey === key;
+              const isActive = activeRouteKey === key;
               return (
                 <Link
                   key={key}
-                  href={toRoute(key)}
+                  href={toPathname(key)}
                   onClick={() => setMobileOpen(false)}
                   className={`font-label text-label-lg py-1 ${
                     isActive ? 'text-on-surface' : 'text-on-surface-muted'
@@ -201,7 +198,7 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
           <div className="flex items-center justify-between border-t border-outline-subtle pt-4">
             <LanguageSwitcher variant="light" />
             <Link
-              href={toRoute('contact')}
+              href="/contact"
               onClick={() => setMobileOpen(false)}
               className="rounded-full bg-on-surface px-5 py-2.5 font-label text-label-md text-on-dark hover:bg-primary"
             >

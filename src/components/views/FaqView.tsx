@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
-import { useI18n } from '@/i18n/I18nProvider';
+import { Link } from '@/i18n/navigation';
+import { useI18n } from '@/i18n/useI18n';
 import { Footer } from '../Footer';
 import { ArrowForwardIcon, ExpandMoreIcon, SearchIcon } from '../Icons';
 import { Navbar } from '../Navbar';
@@ -17,7 +17,7 @@ const TOPIC_KEYS: readonly FaqTopicKey[] = [
 ] as const;
 
 export function FaqView() {
-  const { t, toRoute } = useI18n();
+  const { t } = useI18n();
   const [activeTopic, setActiveTopic] = useState<FaqTopicKey>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -74,7 +74,7 @@ export function FaqView() {
                 </p>
               </div>
               <Link
-                href={toRoute('contact')}
+                href="/contact"
                 className="inline-flex items-center justify-center rounded-full bg-on-surface px-6 py-3 font-label text-label-lg text-on-dark hover:bg-primary transition-colors duration-state-change self-start"
               >
                 {t.faq.asideCta}
@@ -180,7 +180,7 @@ export function FaqView() {
                 {t.faq.bottomDescription}
               </p>
               <Link
-                href={toRoute('contact')}
+                href="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-label text-label-lg text-on-primary hover:bg-primary-hover self-start transition-colors duration-state-change"
               >
                 <span>{t.faq.bottomCta}</span>

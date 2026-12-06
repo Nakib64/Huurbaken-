@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useI18n } from '@/i18n/I18nProvider';
+import { useI18n } from '@/i18n/useI18n';
 import { Footer } from '../Footer';
 import { AddIcon, CheckIcon, RemoveIcon } from '../Icons';
 import { Navbar } from '../Navbar';

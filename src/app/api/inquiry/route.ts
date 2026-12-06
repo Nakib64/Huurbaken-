@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { routing } from '@/i18n/routing';
 
 const inquirySchema = z.object({
   mode: z.enum(['quick', 'full']),
-  locale: z.enum(['en', 'nl']).optional(),
+  locale: z.string().trim().min(2).max(10).optional(),
   fullName: z.string().trim().min(1).max(120),
   email: z.string().trim().email().optional(),
   phone: z.string().trim().max(60).optional(),
@@ -32,7 +33,6 @@ export async function POST(request: Request) {
     const data = parsed.data;
     const referenceId = `HB-${Date.now().toString(36).toUpperCase().slice(-6)}`;
 
-    // Honeypot trap: pretend success without forwarding
     if (data._gotcha && data._gotcha.trim().length > 0) {
       return NextResponse.json({ ok: true, referenceId });
     }
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           referenceId,
           mode: data.mode,
-          locale: data.locale ?? 'en',
+          locale: data.locale ?? routing.defaultLocale,
           fullName: data.fullName,
           email: data.email,
           phone: data.phone,

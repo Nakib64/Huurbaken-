@@ -1,30 +1,23 @@
 import type { MetadataRoute } from 'next';
-import { ROUTES } from '@/lib/routes';
+import { getPathname } from '@/i18n/navigation';
+import { routing, type AppPathname } from '@/i18n/routing';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://huurbaken.de';
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://huurbaken.de';
   const lastModified = new Date();
+  const pathnames = Object.keys(routing.pathnames) as AppPathname[];
 
-  return Object.values(ROUTES).flatMap((route) => [
-    {
-      url: `${baseUrl}${route.paths.en}`,
+  return pathnames.flatMap((pathname) => {
+    const languages: Record<string, string> = {};
+    for (const loc of routing.locales) {
+      languages[loc] = `${baseUrl}${getPathname({ href: pathname, locale: loc })}`;
+    }
+
+    return routing.locales.map((locale) => ({
+      url: `${baseUrl}${getPathname({ href: pathname, locale })}`,
       lastModified,
-      alternates: {
-        languages: {
-          en: `${baseUrl}${route.paths.en}`,
-          nl: `${baseUrl}${route.paths.nl}`,
-        },
-      },
-    },
-    {
-      url: `${baseUrl}${route.paths.nl}`,
-      lastModified,
-      alternates: {
-        languages: {
-          en: `${baseUrl}${route.paths.en}`,
-          nl: `${baseUrl}${route.paths.nl}`,
-        },
-      },
-    },
-  ]);
+      alternates: { languages },
+    }));
+  });
 }

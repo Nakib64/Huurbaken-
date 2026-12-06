@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useI18n } from '@/i18n/I18nProvider';
+import { useI18n } from '@/i18n/useI18n';
 import { Footer } from '../Footer';
 import { Navbar } from '../Navbar';
 import { useSmoothScroll } from '../SmoothScrollProvider';

@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import { useI18n } from '@/i18n/I18nProvider';
+import { Link } from '@/i18n/navigation';
+import { useI18n } from '@/i18n/useI18n';
 import { HuurbakenLogo } from './HuurbakenLogo';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
@@ -11,7 +11,7 @@ interface FooterProps {
 }
 
 export function Footer({ topBorder = true }: FooterProps) {
-  const { t, toRoute } = useI18n();
+  const { t } = useI18n();
 
   return (
     <footer
@@ -22,7 +22,7 @@ export function Footer({ topBorder = true }: FooterProps) {
       <div className="mx-auto max-w-[1280px] flex flex-col gap-12 lg:gap-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5 flex flex-col gap-4 items-start">
-            <Link href={toRoute('home')} aria-label="HUURBAKEN">
+            <Link href="/" aria-label="HUURBAKEN">
               <HuurbakenLogo variant="light" size="sm" />
             </Link>
             <p className="font-body text-body-sm text-on-surface-muted max-w-xs">
@@ -36,25 +36,25 @@ export function Footer({ topBorder = true }: FooterProps) {
               {t.footer.navigationHeading}
             </span>
             <Link
-              href={toRoute('home')}
+              href="/"
               className="font-body text-body-sm text-on-surface hover:text-primary transition-colors duration-state-change"
             >
               {t.nav.home}
             </Link>
             <Link
-              href={toRoute('howItWorks')}
+              href="/how-it-works"
               className="font-body text-body-sm text-on-surface hover:text-primary transition-colors duration-state-change"
             >
               {t.nav.howItWorks}
             </Link>
             <Link
-              href={toRoute('about')}
+              href="/about"
               className="font-body text-body-sm text-on-surface hover:text-primary transition-colors duration-state-change"
             >
               {t.nav.about}
             </Link>
             <Link
-              href={toRoute('faq')}
+              href="/faq"
               className="font-body text-body-sm text-on-surface hover:text-primary transition-colors duration-state-change"
             >
               {t.nav.faq}
@@ -66,25 +66,25 @@ export function Footer({ topBorder = true }: FooterProps) {
               {t.footer.acquisitionsHeading}
             </span>
             <Link
-              href={`${toRoute('contact')}?type=apartment`}
+              href={{ pathname: '/contact', query: { type: 'apartment' } }}
               className="font-body text-body-sm text-on-surface hover:text-primary transition-colors duration-state-change"
             >
               {t.footer.acquisitionsLinks.apartment}
             </Link>
             <Link
-              href={`${toRoute('contact')}?type=multi-family`}
+              href={{ pathname: '/contact', query: { type: 'multi-family' } }}
               className="font-body text-body-sm text-on-surface hover:text-primary transition-colors duration-state-change"
             >
               {t.footer.acquisitionsLinks.multiFamily}
             </Link>
             <Link
-              href={`${toRoute('contact')}?type=inherited`}
+              href={{ pathname: '/contact', query: { type: 'inherited' } }}
               className="font-body text-body-sm text-on-surface hover:text-primary transition-colors duration-state-change"
             >
               {t.footer.acquisitionsLinks.inherited}
             </Link>
             <Link
-              href={`${toRoute('contact')}?type=portfolio`}
+              href={{ pathname: '/contact', query: { type: 'portfolio' } }}
               className="font-body text-body-sm text-on-surface hover:text-primary transition-colors duration-state-change"
             >
               {t.footer.acquisitionsLinks.portfolio}
@@ -96,13 +96,13 @@ export function Footer({ topBorder = true }: FooterProps) {
               {t.footer.legalHeading}
             </span>
             <Link
-              href={toRoute('privacy')}
+              href="/privacy"
               className="font-body text-body-sm text-on-surface hover:text-primary transition-colors duration-state-change"
             >
               {t.footer.privacyLabel}
             </Link>
             <Link
-              href={`${toRoute('privacy')}#impressum`}
+              href={{ pathname: '/privacy', hash: 'impressum' }}
               className="font-body text-body-sm text-on-surface hover:text-primary transition-colors duration-state-change"
             >
               {t.footer.impressumLabel}

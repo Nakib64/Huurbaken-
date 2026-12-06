@@ -1,15 +1,9 @@
-import type { Locale } from '@/lib/routes';
-import { en } from './en';
-import { nl } from './nl';
+import { getMessages } from 'next-intl/server';
 import type { Dictionary } from './types';
 
-const dictionaries: Record<Locale, Dictionary> = {
-  en,
-  nl,
-};
-
-export function getDictionary(locale: Locale): Dictionary {
-  return dictionaries[locale] ?? dictionaries.en;
+export async function getDictionary(): Promise<Dictionary> {
+  const messages = await getMessages();
+  return messages as unknown as Dictionary;
 }
 
 export type { Dictionary, PropertyCategory } from './types';

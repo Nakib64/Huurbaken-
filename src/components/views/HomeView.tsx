@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useI18n } from '@/i18n/I18nProvider';
+import { useI18n } from '@/i18n/useI18n';
 import { AddIcon, ExpandMoreIcon, RemoveIcon } from '../Icons';
 import { Footer } from '../Footer';
 import { Navbar } from '../Navbar';
@@ -30,7 +30,7 @@ const SCOPE_ROW_IMAGES = [
 ] as const;
 
 export function HomeView() {
-  const { t, toRoute } = useI18n();
+  const { t } = useI18n();
   const { scrollTo } = useSmoothScroll();
   const [activeStep, setActiveStep] = useState(0);
   const [scopeFilter, setScopeFilter] = useState<ScopeFilterKey>('all');
@@ -194,7 +194,7 @@ export function HomeView() {
             {t.home.approachStatement}
           </h2>
           <Link
-            href={toRoute('howItWorks')}
+            href="/how-it-works"
             className="font-label text-label-lg text-on-surface underline underline-offset-4 hover:text-primary transition-colors duration-state-change"
           >
             {t.home.approachLink}
@@ -453,7 +453,7 @@ export function HomeView() {
               {t.home.splitBody}
             </p>
             <Link
-              href={toRoute('contact')}
+              href="/contact"
               className="rounded-full border border-outline-subtle bg-surface px-6 py-3 font-label text-label-lg text-on-surface hover:border-on-surface transition-colors duration-state-change"
             >
               {t.home.splitCta}

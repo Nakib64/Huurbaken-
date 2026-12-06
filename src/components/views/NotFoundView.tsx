@@ -1,13 +1,13 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import { useI18n } from '@/i18n/I18nProvider';
+import { Link } from '@/i18n/navigation';
+import { useI18n } from '@/i18n/useI18n';
 import { ArrowForwardIcon } from '../Icons';
 import { Navbar } from '../Navbar';
 
 export function NotFoundView() {
-  const { t, toRoute } = useI18n();
+  const { t, toPathname } = useI18n();
 
   return (
     <div className="min-h-screen flex flex-col bg-surface-stone">
@@ -35,13 +35,13 @@ export function NotFoundView() {
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link
-              href={toRoute('home')}
+              href="/"
               className="rounded-full bg-on-surface px-6 py-3.5 font-label text-label-lg text-on-dark hover:bg-primary transition-colors duration-state-change"
             >
               {t.notFound.backHome}
             </Link>
             <Link
-              href={toRoute('contact')}
+              href="/contact"
               className="rounded-full border border-outline-subtle bg-surface px-6 py-3.5 font-label text-label-lg text-on-surface hover:border-on-surface transition-colors duration-state-change"
             >
               {t.notFound.requestAssessment}
@@ -54,7 +54,7 @@ export function NotFoundView() {
           {t.notFound.quickLinks.map((item) => (
             <Link
               key={item.routeKey}
-              href={toRoute(item.routeKey)}
+              href={toPathname(item.routeKey)}
               className="rounded-xl border border-outline-subtle bg-surface p-5 flex items-center justify-between hover:border-on-surface transition-colors duration-state-change"
             >
               <span className="font-title text-title-md text-on-surface">

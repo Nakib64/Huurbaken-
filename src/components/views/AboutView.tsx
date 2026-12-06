@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useI18n } from '@/i18n/I18nProvider';
+import { useI18n } from '@/i18n/useI18n';
 import { Footer } from '../Footer';
 import { ArrowForwardIcon, CheckCircleIcon } from '../Icons';
 import { Navbar } from '../Navbar';
@@ -19,7 +19,7 @@ const OWNER_IMAGES = [
 ] as const;
 
 export function AboutView() {
-  const { t, toRoute } = useI18n();
+  const { t } = useI18n();
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -242,7 +242,7 @@ export function AboutView() {
                 {t.about.bottomDescription}
               </p>
               <Link
-                href={toRoute('contact')}
+                href="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-label text-label-lg text-on-primary hover:bg-primary-hover self-start transition-colors duration-state-change"
               >
                 <span>{t.about.bottomCta}</span>
