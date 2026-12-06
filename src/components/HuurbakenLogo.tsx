@@ -34,11 +34,12 @@ export function HuurbakenLogo({
           stroke={strokeColor}
           strokeWidth="2.2"
           strokeLinejoin="round"
+          className="transition-[stroke] duration-300 ease-out"
         />
         <circle cx="20.5" cy="9.5" r="3" fill="#E85D3F" />
       </svg>
       <span
-        className={`font-headline text-title-md sm:text-headline-sm uppercase tracking-widest ${textColor}`}
+        className={`font-headline text-title-md sm:text-headline-sm uppercase tracking-widest transition-colors duration-300 ease-out ${textColor}`}
       >
         HUURBAKEN
       </span>

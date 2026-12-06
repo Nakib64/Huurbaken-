@@ -118,6 +118,8 @@ export function HomeView() {
 
   return (
     <div ref={pageRef} id="top" className="flex flex-col min-h-screen bg-surface">
+      <Navbar variant="hero" />
+
       {/* 1. HERO: Full-bleed rounded-edge architectural facade */}
       <section className="p-4 lg:p-6 bg-surface">
         <div className="relative mx-auto max-w-[1400px] min-h-[760px] lg:min-h-[820px] overflow-hidden rounded-2xl border border-outline-subtle flex flex-col justify-between">
@@ -132,7 +134,8 @@ export function HomeView() {
             aria-hidden="true"
           />
 
-          <Navbar variant="hero" />
+          {/* Top spacer matching transparent fixed hero header height */}
+          <div className="h-20 lg:h-24 shrink-0" aria-hidden="true" />
 
           {/* Top-left crisp white headline */}
           <div className="relative z-10 px-6 lg:px-10 pt-12 pb-16 max-w-2xl">
