@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUURBAKEN — Frequently Asked Questions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB8',
+        'on-primary': '#FFFFFF',
+        'coral': '#E85D3F',
+        'surface': '#FFFFFF',
+        'surface-stone': '#F8F7F4',
+        'on-surface': '#141615',
+        'on-surface-muted': '#646966',
+        'on-dark': '#FFFFFF',
+        'on-dark-muted': '#D4D7D5',
+        'outline': '#646966',
+        'outline-subtle': '#E6E4DF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['56px', { lineHeight: '60px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Minimal Top Navbar -->
+  <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur-md border-b border-outline-subtle">
+    <div class="mx-auto max-w-[1280px] px-6 lg:px-12 py-4 flex items-center justify-between gap-6">
+      <a href="../home-editorial-gallery/HomeEditorialGallery.html" class="flex items-center gap-3">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 24V7L14 3L24 7V24H17V15H11V24H4Z" stroke="#254EDB" stroke-width="2.2" stroke-linejoin="round"></path>
+          <circle cx="20.5" cy="9.5" r="3" fill="#E85D3F"></circle>
+        </svg>
+        <span class="font-headline text-headline-sm uppercase tracking-widest text-on-surface">HUURBAKEN</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+        <a href="../home-editorial-gallery/HomeEditorialGallery.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface">Home</a>
+        <a href="../gallery-how-it-works/GalleryHowItWorks.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface">How It Works</a>
+        <a href="../gallery-about/GalleryAbout.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface">About</a>
+        <a href="#faq-top" class="font-label text-label-lg text-on-surface">FAQ</a>
+        <a href="../gallery-contact/GalleryContact.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface">Contact</a>
+      </nav>
+
+      <a href="../gallery-contact/GalleryContact.html" class="inline-flex items-center justify-center rounded-full bg-on-surface px-5 py-2.5 font-label text-label-lg text-on-dark hover:bg-primary transition-colors duration-state-change whitespace-nowrap">
+        Request Assessment
+      </a>
+    </div>
+  </header>
+
+  <main id="faq-top" class="flex-1">
+    <!-- SECTION 1: Minimal Centered Header -->
+    <section class="bg-surface pt-16 lg:pt-24 pb-16 px-6 lg:px-12 border-b border-outline-subtle">
+      <div class="mx-auto max-w-2xl text-center flex flex-col items-center gap-4">
+        <span class="font-label text-label-sm uppercase text-on-surface-muted">FAQ · KNOWLEDGE BASE</span>
+        <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Clear answers for property owners.</h1>
+        <p class="font-body text-body-lg text-on-surface-muted">
+          Practical details on German tenancy continuity, off-market confidentiality, and how direct inquiries work.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Sticky Split FAQ Workspace -->
+    <section class="bg-surface-stone py-16 lg:py-24 px-6 lg:px-12">
+      <div class="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left Sticky Column (4 cols) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 rounded-2xl border border-outline-subtle bg-surface p-8 flex flex-col gap-6">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPRo_6zF6KviuU_bFrcEy-0kfaxzAqkWF4umpzKrnbJy2k8ANxpWxH9lmQLH7l2kIexzEqoa_cnEQws_FAuRsrB-YPYy8acGnOcnlkw1ipA8-sCkrDMwPIFeww8tKSLBI8Sb_nHE9peH_M6_fCsU8pS8E-1sJX17A3t9hBmLr3MLeUiT-rmEBmAUEiYPF1PZLmh5vzeN5cX1qZKDgbXfDEDt4G8QkYIfoPwgloBIg9ERVDPKVrF0VoOrS_c6IcuQ" alt="Residential interior detail" class="h-24 w-24 rounded-full object-cover border border-outline-subtle">
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-sm text-on-surface">Have a property-specific question?</h2>
+            <p class="font-body text-body-md text-on-surface-muted">
+              Speak directly with our acquisition team without obligation.
+            </p>
+          </div>
+          <a href="../gallery-contact/GalleryContact.html" class="inline-flex items-center justify-center rounded-full bg-on-surface px-6 py-3 font-label text-label-lg text-on-dark hover:bg-primary transition-colors duration-state-change self-start">
+            Request Assessment →
+          </a>
+          <span class="font-label text-label-sm uppercase text-on-surface-muted">EN · NL · DE · Confidential</span>
+        </aside>
+
+        <!-- Right Main Column (8 cols) -->
+        <div class="lg:col-span-8 flex flex-col gap-6">
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-title-lg text-on-surface-muted pointer-events-none" aria-hidden="true">search</span>
+            <input id="faq-search" type="search" placeholder="Search topics: tenants, Notar, commission, inheritance..." class="w-full rounded-full border border-outline-subtle bg-surface pl-12 pr-6 py-3.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div role="tablist" aria-label="FAQ categories" class="flex flex-wrap gap-2">
+            <button type="button" role="tab" aria-selected="true" data-topic="all" class="faq-pill rounded-full bg-on-surface px-4 py-2 font-label text-label-md text-on-dark">All Topics</button>
+            <button type="button" role="tab" aria-selected="false" data-topic="process" class="faq-pill rounded-full border border-outline-subtle bg-surface px-4 py-2 font-label text-label-md text-on-surface-muted hover:text-on-surface">Process &amp; Scope</button>
+            <button type="button" role="tab" aria-selected="false" data-topic="tenants" class="faq-pill rounded-full border border-outline-subtle bg-surface px-4 py-2 font-label text-label-md text-on-surface-muted hover:text-on-surface">Tenants &amp; Law</button>
+            <button type="button" role="tab" aria-selected="false" data-topic="discretion" class="faq-pill rounded-full border border-outline-subtle bg-surface px-4 py-2 font-label text-label-md text-on-surface-muted hover:text-on-surface">Discretion &amp; Data</button>
+          </div>
+
+          <div class="rounded-2xl border border-outline-subtle bg-surface divide-y divide-outline-subtle px-8">
+            <details class="faq-row group py-6" data-topic="tenants" open>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+                <span>What happens to my existing tenants? (§566 BGB / Kauf bricht nicht Miete)</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+                Under German statutory law (§566 BGB), all existing residential lease agreements transfer automatically to Huurbaken with identical terms, deposits, and tenant protections.
+              </p>
+            </details>
+
+            <details class="faq-row group py-6" data-topic="process">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+                <span>Does submitting an inquiry commit me to selling?</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+                No. Every initial assessment and follow-up conversation is completely non-binding until you choose to sign a notarized German purchase deed.
+              </p>
+            </details>
+
+            <details class="faq-row group py-6" data-topic="process">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+                <span>Do I pay broker commission (Maklercourtage)?</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+                No. Huurbaken acquires directly as a principal buyer for its own long-term portfolio, so sellers pay 0% commission.
+              </p>
+            </details>
+
+            <details class="faq-row group py-6" data-topic="discretion">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+                <span>Will my property ever be listed on public portals?</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+                Never. We buy exclusively off-market and never syndicate your address, financials, or photos to ImmoScout24 or third-party brokers.
+              </p>
+            </details>
+
+            <details class="faq-row group py-6" data-topic="process">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+                <span>Which property types &amp; conditions do you buy?</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+                We acquire rented apartments, Mehrfamilienhäuser, inherited estates, and residential portfolios—including older unrenovated stock with deferred maintenance.
+              </p>
+            </details>
+
+            <details class="faq-row group py-6" data-topic="tenants">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+                <span>I live in the Netherlands or abroad — can we complete remotely via Notar?</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+                Yes. Our team communicates fluently in English, Dutch, and German, and coordinates power-of-attorney (Vollmacht) or local consular notarization so you do not need to travel.
+              </p>
+            </details>
+
+            <details class="faq-row group py-6" data-topic="process">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+                <span>What documents do I need before reaching out?</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+                None. Just share the city or address and approximate unit count. Rent rolls and Grundbuch extracts are only helpful later in Stage 03.
+              </p>
+            </details>
+
+            <details class="faq-row group py-6" data-topic="tenants">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+                <span>Who pays standard German Notar and transfer fees?</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+                Consistent with German market convention, Huurbaken as the buyer covers Notar fees and Grunderwerbsteuer (real estate transfer tax).
+              </p>
+            </details>
+
+            <details class="faq-row group py-6" data-topic="discretion">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+                <span>How is my inquiry data handled under GDPR?</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+                Your details are processed strictly under German DSGVO solely to evaluate your property inquiry and are never shared with third parties.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Bottom Frosted CTA Band -->
+    <section class="p-4 lg:p-6 bg-surface">
+      <div class="relative mx-auto max-w-[1400px] min-h-[420px] overflow-hidden rounded-2xl border border-outline-subtle grid grid-cols-1 lg:grid-cols-2">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaqoL5zHOVedpgndjbYCaaVHvZWp63XmUH2ygVBl6ReD17CL3z0TMNOGLyjK85ihfmBqjHyFkNkAzsGcWKc0qhKFsMPBLCUN-865QXzJ5MAIDPAUeVKQQnLCJL4Q-OIyUMRb9YvVedO2Kv7Q-OluXVBd_EqlMpSBok_W_Yjy4EqFCKlzqMrqfie2wfov_E93Ss0YV7PEyfY8QX-vAcAPtzIXro_X91Yob3yRq3OGZ86fuN829lo8G7VAN6mMDVGQ" alt="German residential building" class="absolute inset-0 h-full w-full object-cover">
+        <div class="hidden lg:block" aria-hidden="true"></div>
+        <div class="relative z-10 backdrop-blur-xl bg-black/70 border-l border-white/15 p-8 lg:p-14 flex flex-col justify-center gap-6 text-on-dark">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-dark">Didn&#39;t find your answer?</h2>
+          <p class="font-body text-body-md text-on-dark-muted">Leave your details for a direct, confidential callback from our acquisition team.</p>
+          <a href="../gallery-contact/GalleryContact.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-label text-label-lg text-on-primary hover:bg-primary-hover self-start">
+            <span>Request Assessment</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal 4-Column Light Architectural Footer -->
+  <footer class="bg-surface border-t border-outline-subtle pt-16 pb-12 px-6 lg:px-12">
+    <div class="mx-auto max-w-[1280px] flex flex-col gap-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 24V7L14 3L24 7V24H17V15H11V24H4Z" stroke="#254EDB" stroke-width="2.2" stroke-linejoin="round"></path>
+              <circle cx="20.5" cy="9.5" r="3" fill="#E85D3F"></circle>
+            </svg>
+            <span class="font-headline text-headline-sm uppercase tracking-widest text-on-surface">HUURBAKEN</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-xs">Direct principal acquisition of rented residential real estate across Germany.</p>
+        </div>
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase text-on-surface-muted">Navigation</span>
+          <a href="../home-editorial-gallery/HomeEditorialGallery.html" class="font-body text-body-sm text-on-surface hover:text-primary">Home</a>
+          <a href="../gallery-how-it-works/GalleryHowItWorks.html" class="font-body text-body-sm text-on-surface hover:text-primary">How It Works</a>
+          <a href="../gallery-about/GalleryAbout.html" class="font-body text-body-sm text-on-surface hover:text-primary">About</a>
+          <a href="#faq-top" class="font-body text-body-sm text-on-surface hover:text-primary">FAQ</a>
+        </div>
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase text-on-surface-muted">Acquisitions</span>
+          <a href="../gallery-contact/GalleryContact.html" class="font-body text-body-sm text-on-surface hover:text-primary">Rented Apartments</a>
+          <a href="../gallery-contact/GalleryContact.html" class="font-body text-body-sm text-on-surface hover:text-primary">Multi-Family Buildings</a>
+          <a href="../gallery-contact/GalleryContact.html" class="font-body text-body-sm text-on-surface hover:text-primary">Residential Portfolios</a>
+        </div>
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase text-on-surface-muted">Legal</span>
+          <a href="../gallery-privacy/GalleryPrivacy.html" class="font-body text-body-sm text-on-surface hover:text-primary">Privacy Policy</a>
+          <a href="../gallery-privacy/GalleryPrivacy.html#impressum" class="font-body text-body-sm text-on-surface hover:text-primary">Impressum</a>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-outline-subtle pt-8">
+        <p class="font-body text-body-sm text-on-surface-muted tabular-nums">© 2026 Huurbaken GmbH. All rights reserved.</p>
+        <p class="font-body text-body-sm text-on-surface-muted">Berlin · Düsseldorf · Frankfurt am Main</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var pills = document.querySelectorAll(".faq-pill");
+      var rows = document.querySelectorAll(".faq-row");
+      var search = document.getElementById("faq-search");
+      var active = "all";
+
+      function update() {
+        var q = search ? search.value.trim().toLowerCase() : "";
+        rows.forEach(function (row) {
+          var t = row.getAttribute("data-topic");
+          var matchTopic = active === "all" || t === active;
+          var matchText = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+          row.classList.toggle("hidden", !(matchTopic && matchText));
+        });
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          active = pill.getAttribute("data-topic");
+          pills.forEach(function (p) {
+            p.setAttribute("aria-selected", "false");
+            p.className = "faq-pill rounded-full border border-outline-subtle bg-surface px-4 py-2 font-label text-label-md text-on-surface-muted hover:text-on-surface";
+          });
+          pill.setAttribute("aria-selected", "true");
+          pill.className = "faq-pill rounded-full bg-on-surface px-4 py-2 font-label text-label-md text-on-dark";
+          update();
+        });
+      });
+
+      if (search) search.addEventListener("input", update);
+    })();
+  </script>
+
+
+</body></html>

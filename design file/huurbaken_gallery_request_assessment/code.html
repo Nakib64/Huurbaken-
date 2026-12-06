@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUURBAKEN — Request a Property Assessment</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB8',
+        'on-primary': '#FFFFFF',
+        'coral': '#E85D3F',
+        'surface': '#FFFFFF',
+        'surface-stone': '#F8F7F4',
+        'on-surface': '#141615',
+        'on-surface-muted': '#646966',
+        'on-dark': '#FFFFFF',
+        'on-dark-muted': '#D4D7D5',
+        'outline': '#646966',
+        'outline-subtle': '#E6E4DF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['56px', { lineHeight: '60px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface-stone text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Minimal Top Navbar -->
+  <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur-md border-b border-outline-subtle">
+    <div class="mx-auto max-w-[1280px] px-6 lg:px-12 py-4 flex items-center justify-between gap-6">
+      <a href="../home-editorial-gallery/HomeEditorialGallery.html" class="flex items-center gap-3">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 24V7L14 3L24 7V24H17V15H11V24H4Z" stroke="#254EDB" stroke-width="2.2" stroke-linejoin="round"></path>
+          <circle cx="20.5" cy="9.5" r="3" fill="#E85D3F"></circle>
+        </svg>
+        <span class="font-headline text-headline-sm uppercase tracking-widest text-on-surface">HUURBAKEN</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+        <a href="../home-editorial-gallery/HomeEditorialGallery.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface">Home</a>
+        <a href="../gallery-how-it-works/GalleryHowItWorks.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface">How It Works</a>
+        <a href="../gallery-about/GalleryAbout.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface">About</a>
+        <a href="../gallery-faq/GalleryFaq.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface">FAQ</a>
+        <a href="#contact-top" class="font-label text-label-lg text-on-surface">Contact</a>
+      </nav>
+
+      <a href="#assessment-form" class="inline-flex items-center justify-center rounded-full bg-on-surface px-5 py-2.5 font-label text-label-lg text-on-dark hover:bg-primary transition-colors duration-state-change whitespace-nowrap">
+        Request Assessment
+      </a>
+    </div>
+  </header>
+
+  <main id="contact-top" class="flex-1">
+    <!-- SECTION 1: Compact Editorial Header -->
+    <section class="bg-surface-stone pt-12 pb-10 px-6 lg:px-12">
+      <div class="mx-auto max-w-[1280px] flex flex-col gap-3 max-w-2xl">
+        <span class="font-label text-label-sm uppercase text-on-surface-muted">DIRECT INQUIRY · CONFIDENTIAL</span>
+        <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+          Leave your details for a direct property review.
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-muted">
+          Share just the essentials for a quick callback, or include full building details for an accelerated assessment.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 12-Column Conversion Split -->
+    <section id="assessment-form" class="bg-surface-stone pb-20 px-6 lg:px-12">
+      <div class="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Sticky Column (4 cols) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-6">
+          <!-- Card 1: What to expect -->
+          <div class="rounded-2xl border border-outline-subtle bg-surface p-7 flex flex-col gap-5">
+            <span class="font-label text-label-sm uppercase text-on-surface-muted">WHAT TO EXPECT</span>
+            <ul class="flex flex-col gap-3.5">
+              <li class="flex items-center gap-3 font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                <span>Direct principal buyer review</span>
+              </li>
+              <li class="flex items-center gap-3 font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                <span>Zero public listing or portal ads</span>
+              </li>
+              <li class="flex items-center gap-3 font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                <span>Non-binding exploratory call</span>
+              </li>
+              <li class="flex items-center gap-3 font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check_circle</span>
+                <span>Existing tenant leases respected</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Card 2: After you submit -->
+          <div class="rounded-2xl border border-outline-subtle bg-surface-stone p-7 flex flex-col gap-5">
+            <span class="font-label text-label-sm uppercase text-on-surface-muted">AFTER YOU SUBMIT</span>
+            <div class="flex flex-col gap-4">
+              <div class="flex items-start gap-3">
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums mt-0.5">01</span>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-on-surface">Confidential Review</span>
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums">24–48h</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums mt-0.5">02</span>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-on-surface">Direct Follow-Up</span>
+                  <span class="font-body text-body-sm text-on-surface-muted">Phone or Email</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums mt-0.5">03</span>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-on-surface">Structured Next Steps</span>
+                  <span class="font-body text-body-sm text-on-surface-muted">Notar Path</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Direct Human Fallback & Privacy -->
+          <div class="rounded-2xl border border-outline-subtle bg-surface p-7 flex flex-col gap-4">
+            <div class="flex items-center gap-4">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRbr36gQ2PO_txi4jYRDSXCSnB-ig7w57zadpDMhAHNdIkvcH2AWVdNZF2J0ZjnRZ3RgPoeiaw92KT6k0-E2zyO36QzTK0FfZKdnNLrFt8hZejeLeSxssSAmdnX7tGdOVhHmYXwPyCizWx9y5aPSmz9yvdNfLuLNP9jtEBwI85raZy-Gczba_a8yI9N67yjH5xHHWMKFxgLkPskpVHnWdIkSrE5NI7vtO4JyUZcgJvq1-nZNs3J8pd-BDfkr397vYYRg" alt="Huurbaken office building" class="h-12 w-12 rounded-full object-cover border border-outline-subtle">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface tabular-nums">+49 30 2089 8410</span>
+                <span class="font-body text-body-sm text-on-surface-muted">acquisition@huurbaken.de</span>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted border-t border-outline-subtle pt-3">
+              Used solely to respond to your property inquiry under German DSGVO.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Right Main Form Card (8 cols) -->
+        <div class="lg:col-span-8 rounded-2xl border border-outline-subtle bg-surface p-8 lg:p-12 flex flex-col gap-8">
+          <!-- Mode Switcher Pill -->
+          <div role="tablist" aria-label="Inquiry mode" class="inline-flex rounded-full bg-surface-stone p-1 border border-outline-subtle self-start">
+            <button type="button" role="tab" aria-selected="false" id="tab-quick" class="rounded-full px-5 py-2 font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+              Quick Callback · 30 sec
+            </button>
+            <button type="button" role="tab" aria-selected="true" id="tab-full" class="rounded-full bg-on-surface px-5 py-2 font-label text-label-md text-on-dark transition-colors duration-state-change">
+              Full Property Details
+            </button>
+          </div>
+
+          <form class="flex flex-col gap-8">
+            <!-- Form Section 1 -->
+            <div class="flex flex-col gap-5">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">01 · CONTACT DETAILS</span>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Full Name *</span>
+                <input type="text" placeholder="Dr. Henrik Weber" class="w-full rounded-md border border-outline-subtle bg-surface px-4 py-3 font-body text-body-md text-on-surface focus:border-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Email Address *</span>
+                  <input type="email" placeholder="weber@privatbesitz.de" class="w-full rounded-md border border-outline-subtle bg-surface px-4 py-3 font-body text-body-md text-on-surface focus:border-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Phone Number (optional)</span>
+                  <input type="tel" placeholder="+49 171 482 9104" class="w-full rounded-md border border-outline-subtle bg-surface px-4 py-3 font-body text-body-md text-on-surface tabular-nums focus:border-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                </label>
+              </div>
+            </div>
+
+            <!-- Form Section 2 -->
+            <div class="flex flex-col gap-5 border-t border-outline-subtle pt-8">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">02 · PROPERTY DETAILS</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Property Type *</span>
+                  <select class="w-full rounded-md border border-outline-subtle bg-surface px-4 py-3 font-body text-body-md text-on-surface focus:border-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <option>Rented Apartment</option>
+                    <option>Multi-Family Building</option>
+                    <option>Inherited Property</option>
+                    <option>Residential Portfolio</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Street Address / German City &amp; Postal Code *</span>
+                  <input type="text" placeholder="Kantstraße 42, 10625 Berlin" class="w-full rounded-md border border-outline-subtle bg-surface px-4 py-3 font-body text-body-md text-on-surface focus:border-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                </label>
+              </div>
+
+              <div id="extra-property-fields" class="flex flex-col gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">Number of Units (optional)</span>
+                    <input type="number" placeholder="e.g. 1 or 8" class="w-full rounded-md border border-outline-subtle bg-surface px-4 py-3 font-body text-body-md text-on-surface tabular-nums focus:border-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  </label>
+                  <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">Approx. Living Area m² (optional)</span>
+                    <input type="number" placeholder="e.g. 640" class="w-full rounded-md border border-outline-subtle bg-surface px-4 py-3 font-body text-body-md text-on-surface tabular-nums focus:border-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  </label>
+                </div>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Notes (optional)</span>
+                  <textarea rows="3" placeholder="Share any tenancy context, building condition, or preferred callback time..." class="w-full rounded-md border border-outline-subtle bg-surface px-4 py-3 font-body text-body-md text-on-surface focus:border-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+                </label>
+              </div>
+            </div>
+
+            <!-- Consent & Submit Area -->
+            <div class="flex flex-col gap-4 border-t border-outline-subtle pt-6">
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" checked class="h-4 w-4 rounded border-outline-subtle text-primary focus:ring-primary">
+                <span class="font-body text-body-sm text-on-surface-muted">
+                  I agree that Huurbaken processes these details solely to respond to my inquiry.
+                </span>
+              </label>
+
+              <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-on-surface px-7 py-4 font-label text-label-lg text-on-dark hover:bg-primary transition-colors duration-state-change">
+                <span>Request Confidential Assessment →</span>
+              </button>
+
+              <p class="text-center font-body text-body-sm text-on-surface-muted">
+                Zero obligation · No automated spam · Direct human response
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal 4-Column Light Architectural Footer -->
+  <footer class="bg-surface border-t border-outline-subtle pt-16 pb-12 px-6 lg:px-12">
+    <div class="mx-auto max-w-[1280px] flex flex-col gap-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 24V7L14 3L24 7V24H17V15H11V24H4Z" stroke="#254EDB" stroke-width="2.2" stroke-linejoin="round"></path>
+              <circle cx="20.5" cy="9.5" r="3" fill="#E85D3F"></circle>
+            </svg>
+            <span class="font-headline text-headline-sm uppercase tracking-widest text-on-surface">HUURBAKEN</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-xs">Direct principal acquisition of rented residential real estate across Germany.</p>
+        </div>
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase text-on-surface-muted">Navigation</span>
+          <a href="../home-editorial-gallery/HomeEditorialGallery.html" class="font-body text-body-sm text-on-surface hover:text-primary">Home</a>
+          <a href="../gallery-how-it-works/GalleryHowItWorks.html" class="font-body text-body-sm text-on-surface hover:text-primary">How It Works</a>
+          <a href="../gallery-about/GalleryAbout.html" class="font-body text-body-sm text-on-surface hover:text-primary">About</a>
+          <a href="../gallery-faq/GalleryFaq.html" class="font-body text-body-sm text-on-surface hover:text-primary">FAQ</a>
+        </div>
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase text-on-surface-muted">Acquisitions</span>
+          <a href="#assessment-form" class="font-body text-body-sm text-on-surface hover:text-primary">Rented Apartments</a>
+          <a href="#assessment-form" class="font-body text-body-sm text-on-surface hover:text-primary">Multi-Family Buildings</a>
+          <a href="#assessment-form" class="font-body text-body-sm text-on-surface hover:text-primary">Residential Portfolios</a>
+        </div>
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase text-on-surface-muted">Legal</span>
+          <a href="../gallery-privacy/GalleryPrivacy.html" class="font-body text-body-sm text-on-surface hover:text-primary">Privacy Policy</a>
+          <a href="../gallery-privacy/GalleryPrivacy.html#impressum" class="font-body text-body-sm text-on-surface hover:text-primary">Impressum</a>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-outline-subtle pt-8">
+        <p class="font-body text-body-sm text-on-surface-muted tabular-nums">© 2026 Huurbaken GmbH. All rights reserved.</p>
+        <p class="font-body text-body-sm text-on-surface-muted">Berlin · Düsseldorf · Frankfurt am Main</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var quick = document.getElementById("tab-quick");
+      var full = document.getElementById("tab-full");
+      var extra = document.getElementById("extra-property-fields");
+      if (quick && full && extra) {
+        quick.addEventListener("click", function () {
+          quick.setAttribute("aria-selected", "true");
+          full.setAttribute("aria-selected", "false");
+          quick.className = "rounded-full bg-on-surface px-5 py-2 font-label text-label-md text-on-dark transition-colors duration-state-change";
+          full.className = "rounded-full px-5 py-2 font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change";
+          extra.classList.add("hidden");
+        });
+        full.addEventListener("click", function () {
+          full.setAttribute("aria-selected", "true");
+          quick.setAttribute("aria-selected", "false");
+          full.className = "rounded-full bg-on-surface px-5 py-2 font-label text-label-md text-on-dark transition-colors duration-state-change";
+          quick.className = "rounded-full px-5 py-2 font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change";
+          extra.classList.remove("hidden");
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

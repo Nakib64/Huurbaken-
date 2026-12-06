@@ -1,0 +1,557 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUURBAKEN — Swiss-European Editorial Gallery (Desktop 1440px)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#254EDB',
+        'primary-hover': '#1D3EB8',
+        'on-primary': '#FFFFFF',
+        'coral': '#E85D3F',
+        'surface': '#FFFFFF',
+        'surface-stone': '#F8F7F4',
+        'on-surface': '#141615',
+        'on-surface-muted': '#646966',
+        'on-dark': '#FFFFFF',
+        'on-dark-muted': '#D4D7D5',
+        'outline': '#646966',
+        'outline-subtle': '#E6E4DF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['56px', { lineHeight: '60px', letterSpacing: '-1.4px', fontWeight: '800' }],
+        'display-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. HERO: Full-bleed rounded-edge architectural facade -->
+  <section class="p-4 lg:p-6 bg-surface">
+    <div class="relative mx-auto max-w-[1400px] min-h-[760px] lg:min-h-[820px] overflow-hidden rounded-2xl border border-outline-subtle flex flex-col justify-between">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAzb58aO1Yg6ysGSW4sZAV5Xa-u3P8OVSdHYaPhYQ9ilROwyNOi56jEQKs-XiwCCLjjYZUoVzTUEvGT9b3uYGCSu0UczLAFJ_OVCxu1WYZ8JK1bh9OdWn5LgAGUi-3ET7p_eOHQBTO5NzruWbcwz9snklxG5u8QCHcik5S-YXQ03Z8taQQ0Z-ga6NgGEjEgjFzax_A9GrEiuf2qx-wRIBsz7NeJDdvf5GzQBys4WDAmWyNmEQU8r4uNmAgT99v" alt="Sunlit German limestone residential apartment facade" class="absolute inset-0 h-full w-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/20 to-black/60" aria-hidden="true"></div>
+
+      <!-- Transparent Top Nav -->
+      <header class="relative z-10 flex items-center justify-between gap-6 px-6 lg:px-10 pt-6 lg:pt-8">
+        <a href="#top" class="flex items-center gap-3 text-on-dark">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 24V7L14 3L24 7V24H17V15H11V24H4Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"></path>
+            <circle cx="20.5" cy="9.5" r="3" fill="#E85D3F"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm uppercase tracking-widest text-on-dark">HUURBAKEN</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+          <a href="#top" class="font-label text-label-lg text-on-dark hover:opacity-80">Home</a>
+          <a href="#process" class="font-label text-label-lg text-on-dark/85 hover:text-on-dark">Process</a>
+          <a href="#approach" class="font-label text-label-lg text-on-dark/85 hover:text-on-dark">About</a>
+          <a href="#faq" class="font-label text-label-lg text-on-dark/85 hover:text-on-dark">FAQ</a>
+        </nav>
+
+        <a href="#lead-capture" class="inline-flex items-center gap-2 rounded-full bg-surface px-5 py-2.5 font-label text-label-lg text-on-surface hover:bg-surface-stone transition-colors duration-state-change">
+          <span>Leave Details</span>
+        </a>
+      </header>
+
+      <!-- Top-left crisp white headline -->
+      <div class="relative z-10 px-6 lg:px-10 pt-12 pb-16 max-w-2xl">
+        <h1 class="font-display text-display-mobile lg:text-display text-on-dark text-balance" data-design-text-token="display">
+          Direct acquisition for rented German homes
+        </h1>
+      </div>
+
+      <!-- Bottom Row: Frosted Preview Card (left) + Oversized Cropped Wordmark (right) -->
+      <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8 px-6 lg:px-10 pt-8">
+        <a href="#lead-capture" class="mb-6 lg:mb-10 inline-flex items-center gap-4 rounded-xl backdrop-blur-xl bg-black/45 border border-white/15 p-3 pr-5 text-on-dark hover:bg-black/60 transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRbr36gQ2PO_txi4jYRDSXCSnB-ig7w57zadpDMhAHNdIkvcH2AWVdNZF2J0ZjnRZ3RgPoeiaw92KT6k0-E2zyO36QzTK0FfZKdnNLrFt8hZejeLeSxssSAmdnX7tGdOVhHmYXwPyCizWx9y5aPSmz9yvdNfLuLNP9jtEBwI85raZy-Gczba_a8yI9N67yjH5xHHWMKFxgLkPskpVHnWdIkSrE5NI7vtO4JyUZcgJvq1-nZNs3J8pd-BDfkr397vYYRg" alt="Gründerzeit residential facade thumbnail" class="h-14 w-14 rounded-lg object-cover shrink-0">
+          <div class="flex flex-col gap-0.5">
+            <div class="inline-flex items-center gap-1.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true"></span>
+              <span class="font-label text-label-sm uppercase text-on-dark-muted">DIRECT PRINCIPAL</span>
+            </div>
+            <span class="font-title text-title-md text-on-dark tabular-nums">48h Review →</span>
+          </div>
+        </a>
+
+        <div class="overflow-hidden select-none leading-none -mb-3 lg:-mb-5">
+          <span class="block font-display font-extrabold tracking-tight text-on-dark/95 text-[72px] sm:text-[108px] lg:text-[148px] leading-none">
+            Huurbaken
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CENTERED STATEMENT (#FFFFFF) -->
+  <section id="approach" class="bg-surface py-24 lg:py-32 px-6">
+    <div class="mx-auto max-w-3xl text-center flex flex-col items-center gap-6">
+      <span class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">OUR APPROACH</span>
+      <h2 class="font-headline text-headline-md lg:text-headline-lg text-on-surface font-bold text-balance" data-design-text-token="headline-md">
+        We acquire leased apartments, multi-family buildings, and residential portfolios directly from owners across Germany—discreetly, without brokers, and with full §566 BGB tenant continuity.
+      </h2>
+      <a href="#process" class="font-label text-label-lg text-on-surface underline underline-offset-4 hover:text-primary transition-colors duration-state-change">
+        Learn more →
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. 4-CARD ROW ("Every property, regardless of scale") -->
+  <section class="bg-surface pb-24 lg:pb-32 px-6 lg:px-12">
+    <div class="mx-auto max-w-[1280px] flex flex-col gap-10">
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+        Every property, regardless of scale
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <article class="rounded-xl border border-outline-subtle bg-surface p-7 min-h-[280px] flex flex-col justify-between gap-12">
+          <div class="flex items-start justify-between">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRbr36gQ2PO_txi4jYRDSXCSnB-ig7w57zadpDMhAHNdIkvcH2AWVdNZF2J0ZjnRZ3RgPoeiaw92KT6k0-E2zyO36QzTK0FfZKdnNLrFt8hZejeLeSxssSAmdnX7tGdOVhHmYXwPyCizWx9y5aPSmz9yvdNfLuLNP9jtEBwI85raZy-Gczba_a8yI9N67yjH5xHHWMKFxgLkPskpVHnWdIkSrE5NI7vtO4JyUZcgJvq1-nZNs3J8pd-BDfkr397vYYRg" alt="Rented apartment building" class="h-14 w-14 rounded-full object-cover border border-outline-subtle">
+            <span class="font-label text-label-sm text-on-surface-muted tabular-nums">01</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Rented Apartments</h3>
+            <p class="font-body text-body-sm text-on-surface-muted">Eigentumswohnungen</p>
+          </div>
+        </article>
+
+        <article class="rounded-xl border border-outline-subtle bg-surface p-7 min-h-[280px] flex flex-col justify-between gap-12">
+          <div class="flex items-start justify-between">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB47Z6hr79SGQikCcBq-3TON1EOmNKdVN8CMCvGM8B437SqAiJaQ7c6yIUa9pNZF85Z-qVOFkLvGn2WPDNTPw9tZ6b5UW3TAa-KUeTvP0EuFiMcO0aTvmvQOUPoUwf2mHTUIAYy3FFi0Nq1byWLYSTpzF8DBTCvtGbYetdrLfJ7L5Kll9Vv0EQUgFfh2ACXtP0dl5Ezmb0TayaIm6IvReICfhXZOexgGMr1SHMkBC1wsJ7J135KThP5h1JfVmVIaA" alt="Multi-family residential building" class="h-14 w-14 rounded-full object-cover border border-outline-subtle">
+            <span class="font-label text-label-sm text-on-surface-muted tabular-nums">02</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Multi-Family Buildings</h3>
+            <p class="font-body text-body-sm text-on-surface-muted">Mehrfamilienhäuser</p>
+          </div>
+        </article>
+
+        <article class="rounded-xl border border-outline-subtle bg-surface p-7 min-h-[280px] flex flex-col justify-between gap-12">
+          <div class="flex items-start justify-between">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAzb58aO1Yg6ysGSW4sZAV5Xa-u3P8OVSdHYaPhYQ9ilROwyNOi56jEQKs-XiwCCLjjYZUoVzTUEvGT9b3uYGCSu0UczLAFJ_OVCxu1WYZ8JK1bh9OdWn5LgAGUi-3ET7p_eOHQBTO5NzruWbcwz9snklxG5u8QCHcik5S-YXQ03Z8taQQ0Z-ga6NgGEjEgjFzax_A9GrEiuf2qx-wRIBsz7NeJDdvf5GzQBys4WDAmWyNmEQU8r4uNmAgT99v" alt="Inherited residential property" class="h-14 w-14 rounded-full object-cover border border-outline-subtle">
+            <span class="font-label text-label-sm text-on-surface-muted tabular-nums">03</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Inherited Properties</h3>
+            <p class="font-body text-body-sm text-on-surface-muted">Erbengemeinschaften</p>
+          </div>
+        </article>
+
+        <article class="rounded-xl border border-outline-subtle bg-surface p-7 min-h-[280px] flex flex-col justify-between gap-12">
+          <div class="flex items-start justify-between">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaqoL5zHOVedpgndjbYCaaVHvZWp63XmUH2ygVBl6ReD17CL3z0TMNOGLyjK85ihfmBqjHyFkNkAzsGcWKc0qhKFsMPBLCUN-865QXzJ5MAIDPAUeVKQQnLCJL4Q-OIyUMRb9YvVedO2Kv7Q-OluXVBd_EqlMpSBok_W_Yjy4EqFCKlzqMrqfie2wfov_E93Ss0YV7PEyfY8QX-vAcAPtzIXro_X91Yob3yRq3OGZ86fuN829lo8G7VAN6mMDVGQ" alt="Residential portfolio streetscape" class="h-14 w-14 rounded-full object-cover border border-outline-subtle">
+            <span class="font-label text-label-sm text-on-surface-muted tabular-nums">04</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Residential Portfolios</h3>
+            <p class="font-body text-body-sm text-on-surface-muted">Multi-Address Holdings</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FROSTED SPLIT PROCESS BANNER -->
+  <section id="process" class="px-4 lg:px-6 bg-surface">
+    <div class="relative mx-auto max-w-[1400px] min-h-[580px] overflow-hidden rounded-2xl border border-outline-subtle grid grid-cols-1 lg:grid-cols-2">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaqoL5zHOVedpgndjbYCaaVHvZWp63XmUH2ygVBl6ReD17CL3z0TMNOGLyjK85ihfmBqjHyFkNkAzsGcWKc0qhKFsMPBLCUN-865QXzJ5MAIDPAUeVKQQnLCJL4Q-OIyUMRb9YvVedO2Kv7Q-OluXVBd_EqlMpSBok_W_Yjy4EqFCKlzqMrqfie2wfov_E93Ss0YV7PEyfY8QX-vAcAPtzIXro_X91Yob3yRq3OGZ86fuN829lo8G7VAN6mMDVGQ" alt="German residential streetscape in warm daylight" class="absolute inset-0 h-full w-full object-cover">
+      <div class="hidden lg:block" aria-hidden="true"></div>
+
+      <!-- Right 50% Dark Frosted Panel -->
+      <div class="relative z-10 backdrop-blur-xl bg-black/70 border-l border-white/15 p-8 lg:p-14 flex flex-col justify-between gap-10 text-on-dark">
+        <div class="flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase text-on-dark">FIVE-STAGE ACQUISITION</span>
+          <div id="process-words" class="flex flex-col gap-1 pt-2">
+            <button type="button" data-step="0" class="process-word text-left font-display text-headline-lg text-on-dark transition-opacity duration-state-change">Submit</button>
+            <button type="button" data-step="1" class="process-word text-left font-display text-headline-lg text-on-dark/80 hover:text-on-dark transition-opacity duration-state-change">Review</button>
+            <button type="button" data-step="2" class="process-word text-left font-display text-headline-lg text-on-dark/80 hover:text-on-dark transition-opacity duration-state-change">Discuss</button>
+            <button type="button" data-step="3" class="process-word text-left font-display text-headline-lg text-on-dark/80 hover:text-on-dark transition-opacity duration-state-change">Inspect</button>
+            <button type="button" data-step="4" class="process-word text-left font-display text-headline-lg text-on-dark/80 hover:text-on-dark transition-opacity duration-state-change">Notar</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-black/50 border border-white/15 p-5 flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="inline-flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true"></span>
+              <span id="process-caption-label" class="font-label text-label-sm uppercase text-on-dark tabular-nums">STAGE 01 · 30 SECONDS</span>
+            </div>
+            <p id="process-caption-text" class="font-body text-body-md text-on-dark">Share basic address and unit count—no documents needed to start.</p>
+          </div>
+          <a href="#lead-capture" class="shrink-0 rounded-full bg-surface px-4 py-2 font-label text-label-md text-on-surface hover:bg-surface-stone">Start</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. EXPANDABLE ACQUISITION LIST ("Regional scope, lasting clarity") -->
+  <section class="bg-surface-stone py-24 lg:py-32 px-6 lg:px-12 mt-20">
+    <div class="mx-auto max-w-[1280px] flex flex-col gap-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase text-on-surface-muted">ACQUISITION PROFILE</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Regional scope, lasting clarity</h2>
+        </div>
+
+        <div role="tablist" aria-label="Property scope filter" class="flex flex-wrap gap-2">
+          <button type="button" class="rounded-full bg-on-surface px-4 py-2 font-label text-label-md text-on-dark">All</button>
+          <button type="button" class="rounded-full border border-outline-subtle bg-surface px-4 py-2 font-label text-label-md text-on-surface-muted hover:text-on-surface">Apartments</button>
+          <button type="button" class="rounded-full border border-outline-subtle bg-surface px-4 py-2 font-label text-label-md text-on-surface-muted hover:text-on-surface">Multi-Family</button>
+          <button type="button" class="rounded-full border border-outline-subtle bg-surface px-4 py-2 font-label text-label-md text-on-surface-muted hover:text-on-surface">Portfolios</button>
+        </div>
+      </div>
+
+      <div class="divide-y divide-outline-subtle border-y border-outline-subtle">
+        <!-- Row 1: Expanded -->
+        <details class="group py-8" open>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+            <div class="flex items-center gap-6">
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums">01</span>
+              <h3 class="font-title text-title-lg text-on-surface">North Rhine-Westphalia &amp; Rhineland</h3>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface group-open:hidden" aria-hidden="true">add</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface hidden group-open:inline-block" aria-hidden="true">remove</span>
+          </summary>
+          <div class="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB47Z6hr79SGQikCcBq-3TON1EOmNKdVN8CMCvGM8B437SqAiJaQ7c6yIUa9pNZF85Z-qVOFkLvGn2WPDNTPw9tZ6b5UW3TAa-KUeTvP0EuFiMcO0aTvmvQOUPoUwf2mHTUIAYy3FFi0Nq1byWLYSTpzF8DBTCvtGbYetdrLfJ7L5Kll9Vv0EQUgFfh2ACXtP0dl5Ezmb0TayaIm6IvReICfhXZOexgGMr1SHMkBC1wsJ7J135KThP5h1JfVmVIaA" alt="Rhineland residential apartment building" class="h-56 w-full rounded-xl object-cover border border-outline-subtle">
+            </div>
+            <div class="lg:col-span-7 flex flex-col gap-6">
+              <p class="font-body text-body-md text-on-surface-muted max-w-xl">
+                Active principal mandate across Düsseldorf, Cologne, Bonn, Essen, and Münster for occupied residential buildings and leased condominium clusters.
+              </p>
+              <div class="grid grid-cols-2 gap-6 border-t border-outline-subtle pt-5">
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted">Region</span>
+                  <span class="font-title text-title-md text-on-surface">NRW Metropolitan Belt</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted">Typical Units</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums">4 – 80+ Residential Units</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Row 2: Collapsed -->
+        <details class="group py-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+            <div class="flex items-center gap-6">
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums">02</span>
+              <h3 class="font-title text-title-lg text-on-surface">Berlin &amp; Potsdam</h3>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface group-open:hidden" aria-hidden="true">add</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface hidden group-open:inline-block" aria-hidden="true">remove</span>
+          </summary>
+          <p class="pt-4 pl-10 font-body text-body-md text-on-surface-muted">Gründerzeit Mehrfamilienhäuser and leased apartment packages across all inner and outer districts.</p>
+        </details>
+
+        <!-- Row 3: Collapsed -->
+        <details class="group py-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+            <div class="flex items-center gap-6">
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums">03</span>
+              <h3 class="font-title text-title-lg text-on-surface">Hamburg &amp; Northern Germany</h3>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface group-open:hidden" aria-hidden="true">add</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface hidden group-open:inline-block" aria-hidden="true">remove</span>
+          </summary>
+          <p class="pt-4 pl-10 font-body text-body-md text-on-surface-muted">Long-term residential holdings in Hamburg, Hanover, and Bremen.</p>
+        </details>
+
+        <!-- Row 4: Collapsed -->
+        <details class="group py-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+            <div class="flex items-center gap-6">
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums">04</span>
+              <h3 class="font-title text-title-lg text-on-surface">Rhine-Main &amp; Bavaria</h3>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface group-open:hidden" aria-hidden="true">add</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface hidden group-open:inline-block" aria-hidden="true">remove</span>
+          </summary>
+          <p class="pt-4 pl-10 font-body text-body-md text-on-surface-muted">Frankfurt am Main, Wiesbaden, Munich, and Nuremberg residential assets.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ASYMMETRIC SPLIT ("A calmer way to sell") -->
+  <section class="bg-surface py-24 lg:py-32 px-6 lg:px-12">
+    <div class="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 flex flex-col items-center text-center gap-8 px-4">
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">A calmer way to sell</h2>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPRo_6zF6KviuU_bFrcEy-0kfaxzAqkWF4umpzKrnbJy2k8ANxpWxH9lmQLH7l2kIexzEqoa_cnEQws_FAuRsrB-YPYy8acGnOcnlkw1ipA8-sCkrDMwPIFeww8tKSLBI8Sb_nHE9peH_M6_fCsU8pS8E-1sJX17A3t9hBmLr3MLeUiT-rmEBmAUEiYPF1PZLmh5vzeN5cX1qZKDgbXfDEDt4G8QkYIfoPwgloBIg9ERVDPKVrF0VoOrS_c6IcuQ" alt="Sunlit German apartment interior detail" class="h-44 w-44 rounded-full object-cover border border-outline-subtle">
+        <p class="font-body text-body-md text-on-surface-muted max-w-sm">
+          No portal listings, no weekend group viewings, and no brokerage fees. Just one direct principal buyer from first call to German Notar signing.
+        </p>
+        <a href="#lead-capture" class="rounded-full border border-outline-subtle bg-surface px-6 py-3 font-label text-label-lg text-on-surface hover:border-on-surface transition-colors duration-state-change">
+          Request Assessment
+        </a>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-outline-subtle">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPRo_6zF6KviuU_bFrcEy-0kfaxzAqkWF4umpzKrnbJy2k8ANxpWxH9lmQLH7l2kIexzEqoa_cnEQws_FAuRsrB-YPYy8acGnOcnlkw1ipA8-sCkrDMwPIFeww8tKSLBI8Sb_nHE9peH_M6_fCsU8pS8E-1sJX17A3t9hBmLr3MLeUiT-rmEBmAUEiYPF1PZLmh5vzeN5cX1qZKDgbXfDEDt4G8QkYIfoPwgloBIg9ERVDPKVrF0VoOrS_c6IcuQ" alt="Tall vertical European luxury apartment interior with oak parquet" class="h-[580px] w-full object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 4-COLUMN TABULAR METRICS -->
+  <section class="bg-surface-stone border-y border-outline-subtle py-24 px-6 lg:px-12">
+    <div class="mx-auto max-w-[1280px] flex flex-col items-center gap-14">
+      <span class="font-label text-label-sm uppercase text-on-surface-muted">DIRECT PRINCIPAL BENCHMARKS</span>
+      <div class="w-full grid grid-cols-2 lg:grid-cols-4 gap-10 text-center">
+        <div class="flex flex-col items-center gap-2">
+          <span class="font-display text-headline-lg lg:text-display text-on-surface tabular-nums">24–48h</span>
+          <span class="font-body text-body-sm text-on-surface-muted">Initial principal fit review</span>
+        </div>
+        <div class="flex flex-col items-center gap-2">
+          <span class="font-display text-headline-lg lg:text-display text-on-surface tabular-nums">0%</span>
+          <span class="font-body text-body-sm text-on-surface-muted">Seller broker commission</span>
+        </div>
+        <div class="flex flex-col items-center gap-2">
+          <span class="font-display text-headline-lg lg:text-display text-on-surface tabular-nums">100%</span>
+          <span class="font-body text-body-sm text-on-surface-muted">Off-market &amp; §566 BGB compliant</span>
+        </div>
+        <div class="flex flex-col items-center gap-2">
+          <span class="font-display text-headline-lg lg:text-display text-on-surface tabular-nums">16</span>
+          <span class="font-body text-body-sm text-on-surface-muted">German federal states covered</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CENTERED FAQ -->
+  <section id="faq" class="bg-surface py-24 lg:py-32 px-6">
+    <div class="mx-auto max-w-3xl flex flex-col gap-12">
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-center">
+        Got questions? We&#39;ve got answers
+      </h2>
+
+      <div class="divide-y divide-outline-subtle border-y border-outline-subtle">
+        <details class="group py-6" open>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+            <span>What happens to existing tenants when I sell to Huurbaken?</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+          </summary>
+          <p class="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+            Under German statutory law (§566 BGB), all existing residential leases remain in full effect and transfer seamlessly to Huurbaken.
+          </p>
+        </details>
+        <details class="group py-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+            <span>Are there any broker or assessment fees?</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+          </summary>
+          <p class="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+            No. Huurbaken is a principal buyer acquiring for its own portfolio—you pay zero commission.
+          </p>
+        </details>
+        <details class="group py-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+            <span>Do I need a rent roll or energy certificate before reaching out?</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+          </summary>
+          <p class="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+            No documents are needed for our initial 24–48h review. Share only your city, property type, and contact details.
+          </p>
+        </details>
+        <details class="group py-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+            <span>Do you buy properties with deferred maintenance or legacy rents?</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+          </summary>
+          <p class="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+            Yes. We acquire both stabilized core buildings and value-add properties requiring long-term capital investment.
+          </p>
+        </details>
+        <details class="group py-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+            <span>How does the closing process work?</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+          </summary>
+          <p class="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+            Every transaction is executed through a standard German Notar purchase deed with transparent Grundbuch settlement.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. BOTTOM FROSTED CTA / LEAD CAPTURE -->
+  <section id="lead-capture" class="px-4 lg:px-6 bg-surface">
+    <div class="relative mx-auto max-w-[1400px] min-h-[600px] overflow-hidden rounded-2xl border border-outline-subtle grid grid-cols-1 lg:grid-cols-2">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx9m2PSNrihyn6a3-3RuA1VY07tFXttSL86-F-Aysfb2s2NPz7VIv9JZaeQ8IBuinB3SxGsn6s6iYjT8hgUIEwV6ceOx2XkKotgd0TMI3-mk2BdMcmhHnHFujHiV1vGR2pBezZK6jr3Idek782fySoL-qtMEZKVi1G4FSeRIpG9i2r8l5CIVuY9uSEsmcjVjQFIEcMPL6cVvI2Y19VzCjm0Y_83uU6jd3zeQim-HPrSMaP4IS56doLK-fu4We9rzE7" alt="Sunlit German residential courtyard and driveway" class="absolute inset-0 h-full w-full object-cover">
+      <div class="hidden lg:block" aria-hidden="true"></div>
+
+      <!-- Right 50% Dark Frosted Blur Panel with Quick Callback Form -->
+      <div class="relative z-10 backdrop-blur-xl bg-black/45 border-l border-white/15 p-8 lg:p-14 flex flex-col justify-center gap-6 text-on-dark">
+        <div class="flex flex-col gap-2">
+          <div class="inline-flex items-center gap-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true"></span>
+            <span class="font-label text-label-sm uppercase text-on-dark-muted">DIRECT PRINCIPAL DESK</span>
+          </div>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-dark">
+            Ready for a direct conversation?
+          </h2>
+        </div>
+
+        <form class="flex flex-col gap-4">
+          <input type="text" placeholder="Full Name" class="w-full rounded-md border border-white/20 bg-white/10 px-4 py-3 font-body text-body-md text-on-dark placeholder:text-on-dark-muted focus:border-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <input type="text" placeholder="Email or Phone" class="w-full rounded-md border border-white/20 bg-white/10 px-4 py-3 font-body text-body-md text-on-dark placeholder:text-on-dark-muted focus:border-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <select class="w-full rounded-md border border-white/20 bg-black/50 px-4 py-3 font-body text-body-md text-on-dark focus:border-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option>Multi-Family Building</option>
+              <option>Rented Apartment</option>
+              <option>Inherited Property</option>
+              <option>Residential Portfolio</option>
+            </select>
+            <input type="text" placeholder="German City" class="w-full rounded-md border border-white/20 bg-white/10 px-4 py-3 font-body text-body-md text-on-dark placeholder:text-on-dark-muted focus:border-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <button type="submit" class="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-label text-label-lg text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <span>Request Confidential Callback</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. MINIMAL ARCHITECTURAL FOOTER (#FFFFFF) -->
+  <footer class="bg-surface pt-20 pb-12 px-6 lg:px-12">
+    <div class="mx-auto max-w-[1280px] flex flex-col gap-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 24V7L14 3L24 7V24H17V15H11V24H4Z" stroke="#254EDB" stroke-width="2.2" stroke-linejoin="round"></path>
+              <circle cx="20.5" cy="9.5" r="3" fill="#E85D3F"></circle>
+            </svg>
+            <span class="font-headline text-headline-sm uppercase tracking-widest text-on-surface">HUURBAKEN</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-xs">
+            Direct principal acquisition of rented residential real estate across Germany. Calm, discreet, and broker-free.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase text-on-surface-muted">Navigation</span>
+          <a href="#top" class="font-body text-body-sm text-on-surface hover:text-primary">Home</a>
+          <a href="#process" class="font-body text-body-sm text-on-surface hover:text-primary">Process</a>
+          <a href="#approach" class="font-body text-body-sm text-on-surface hover:text-primary">About</a>
+          <a href="#faq" class="font-body text-body-sm text-on-surface hover:text-primary">FAQ</a>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase text-on-surface-muted">Acquisitions</span>
+          <a href="#lead-capture" class="font-body text-body-sm text-on-surface hover:text-primary">Rented Apartments</a>
+          <a href="#lead-capture" class="font-body text-body-sm text-on-surface hover:text-primary">Multi-Family Buildings</a>
+          <a href="#lead-capture" class="font-body text-body-sm text-on-surface hover:text-primary">Inherited Properties</a>
+          <a href="#lead-capture" class="font-body text-body-sm text-on-surface hover:text-primary">Residential Portfolios</a>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <span class="font-label text-label-sm uppercase text-on-surface-muted">Legal</span>
+          <a href="#privacy" class="font-body text-body-sm text-on-surface hover:text-primary">Privacy Policy</a>
+          <a href="#impressum" class="font-body text-body-sm text-on-surface hover:text-primary">Impressum</a>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-outline-subtle pt-8">
+        <p class="font-body text-body-sm text-on-surface-muted tabular-nums">© 2026 Huurbaken GmbH. All rights reserved.</p>
+        <p class="font-body text-body-sm text-on-surface-muted">Berlin · Düsseldorf · Frankfurt am Main</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var stepData = [
+        { label: "STAGE 01 · 30 SECONDS", text: "Share basic address and unit count—no documents needed to start." },
+        { label: "STAGE 02 · 24–48 HOURS", text: "Direct principal evaluation of location, tenancy mix, and mandate fit." },
+        { label: "STAGE 03 · CONFIDENTIAL", text: "Calm, peer-to-peer discussion of your timeline and indicative price." },
+        { label: "STAGE 04 · SINGLE VISIT", text: "One coordinated building walkthrough with minimal tenant disruption." },
+        { label: "STAGE 05 · GERMAN NOTAR", text: "Standard Notar purchase deed with full §566 BGB lease continuity." }
+      ];
+      var words = document.querySelectorAll(".process-word");
+      var capLabel = document.getElementById("process-caption-label");
+      var capText = document.getElementById("process-caption-text");
+      words.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = parseInt(btn.getAttribute("data-step"), 10);
+          words.forEach(function (w, i) {
+            w.className = i === idx
+              ? "process-word text-left font-display text-headline-lg text-on-dark transition-opacity duration-state-change"
+              : "process-word text-left font-display text-headline-lg text-on-dark/45 hover:text-on-dark/80 transition-opacity duration-state-change";
+          });
+          if (capLabel && capText && stepData[idx]) {
+            capLabel.textContent = stepData[idx].label;
+            capText.textContent = stepData[idx].text;
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
