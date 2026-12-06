@@ -182,9 +182,8 @@ export function HomeView() {
                   <img
                     src={SCALE_IMAGES[idx] ?? SCALE_IMAGES[0]}
                     alt={card.imageAlt}
-                    className={`h-12 w-12 sm:h-14 sm:w-14 rounded-full object-cover border border-outline-subtle ${
-                      idx === 3 ? 'object-bottom' : 'object-center'
-                    }`}
+                    className={`h-12 w-12 sm:h-14 sm:w-14 rounded-full object-cover border border-outline-subtle ${idx === 3 ? 'object-bottom' : 'object-center'
+                      }`}
                   />
                   <span className="hidden sm:inline font-label text-label-sm text-on-surface-muted tabular-nums">
                     {card.num}
@@ -237,11 +236,10 @@ export function HomeView() {
                     key={step.word}
                     type="button"
                     onClick={() => setActiveStep(idx)}
-                    className={`shrink-0 rounded-full px-4 py-2 font-title text-title-md transition-colors cursor-pointer whitespace-nowrap ${
-                      isActive
-                        ? 'bg-surface text-on-surface'
-                        : 'border border-white/15 bg-white/[0.06] text-on-dark/80 hover:text-on-dark'
-                    }`}
+                    className={`shrink-0 rounded-full px-4 py-2 font-title text-title-md transition-colors cursor-pointer whitespace-nowrap ${isActive
+                      ? 'bg-surface text-on-surface'
+                      : 'border border-white/15 bg-white/[0.06] text-on-dark/80 hover:text-on-dark'
+                      }`}
                   >
                     {step.word}
                   </button>
@@ -256,10 +254,7 @@ export function HomeView() {
               >
                 <div className="flex flex-col gap-1.5">
                   <div className="inline-flex items-center gap-2">
-                    <span
-                      className="h-1.5 w-1.5 rounded-full bg-coral shrink-0"
-                      aria-hidden="true"
-                    />
+
                     <span className="font-label text-label-sm uppercase text-on-dark tabular-nums">
                       {currentStep.tag}
                     </span>
@@ -308,11 +303,10 @@ export function HomeView() {
                       key={step.word}
                       type="button"
                       onClick={() => setActiveStep(idx)}
-                      className={`text-left font-display text-headline-lg transition-opacity duration-state-change cursor-pointer ${
-                        isActive
-                          ? 'text-on-dark'
-                          : 'text-on-dark/45 hover:text-on-dark/80'
-                      }`}
+                      className={`text-left font-display text-headline-lg transition-opacity duration-state-change cursor-pointer ${isActive
+                        ? 'text-on-dark'
+                        : 'text-on-dark/45 hover:text-on-dark/80'
+                        }`}
                     >
                       {step.word}
                     </button>
@@ -328,10 +322,7 @@ export function HomeView() {
               >
                 <div className="flex flex-col gap-1">
                   <div className="inline-flex items-center gap-2">
-                    <span
-                      className="h-1.5 w-1.5 rounded-full bg-coral"
-                      aria-hidden="true"
-                    />
+
                     <span className="font-label text-label-sm uppercase text-on-dark tabular-nums">
                       {currentStep.tag}
                     </span>

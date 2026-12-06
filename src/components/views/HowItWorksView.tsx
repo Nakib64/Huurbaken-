@@ -109,10 +109,7 @@ export function HowItWorksView() {
                 data-hero-float
                 className="absolute bottom-3.5 left-3.5 sm:bottom-6 sm:left-6 inline-flex items-center gap-2 rounded-full backdrop-blur-xl bg-black/65 border border-white/15 px-3.5 py-2 sm:px-5 sm:py-2.5 text-on-dark max-w-[calc(100%-28px)]"
               >
-                <span
-                  className="h-2 w-2 rounded-full bg-coral shrink-0"
-                  aria-hidden="true"
-                />
+
                 <span className="truncate font-label text-label-sm sm:text-label-md tabular-nums">
                   {t.howItWorks.heroBadge}
                 </span>
@@ -149,11 +146,10 @@ export function HowItWorksView() {
                       key={stage.label}
                       type="button"
                       onClick={() => setActiveStage(idx)}
-                      className={`shrink-0 rounded-full px-4 py-2 font-title text-title-md tabular-nums transition-colors cursor-pointer whitespace-nowrap ${
-                        isActive
-                          ? 'bg-surface text-on-surface'
-                          : 'border border-white/15 bg-white/[0.06] text-on-dark/80 hover:text-on-dark'
-                      }`}
+                      className={`shrink-0 rounded-full px-4 py-2 font-title text-title-md tabular-nums transition-colors cursor-pointer whitespace-nowrap ${isActive
+                        ? 'bg-surface text-on-surface'
+                        : 'border border-white/15 bg-white/[0.06] text-on-dark/80 hover:text-on-dark'
+                        }`}
                     >
                       {stage.label}
                     </button>
@@ -167,10 +163,7 @@ export function HowItWorksView() {
                   className="rounded-xl bg-white/[0.06] border border-white/15 p-5 flex flex-col gap-2"
                 >
                   <div className="inline-flex items-center gap-2">
-                    <span
-                      className="h-1.5 w-1.5 rounded-full bg-coral shrink-0"
-                      aria-hidden="true"
-                    />
+
                     <span className="font-label text-label-sm uppercase text-on-dark tabular-nums">
                       {currentStage.tag}
                     </span>
@@ -209,11 +202,10 @@ export function HowItWorksView() {
                         key={stage.label}
                         type="button"
                         onClick={() => setActiveStage(idx)}
-                        className={`text-left font-headline text-headline-md tabular-nums transition-opacity duration-state-change cursor-pointer ${
-                          isActive
-                            ? 'text-on-dark'
-                            : 'text-on-dark/60 hover:text-on-dark'
-                        }`}
+                        className={`text-left font-headline text-headline-md tabular-nums transition-opacity duration-state-change cursor-pointer ${isActive
+                          ? 'text-on-dark'
+                          : 'text-on-dark/60 hover:text-on-dark'
+                          }`}
                       >
                         {stage.label}
                       </button>
@@ -228,10 +220,7 @@ export function HowItWorksView() {
                   className="rounded-xl bg-black/50 border border-white/15 p-5 flex flex-col gap-1.5"
                 >
                   <div className="inline-flex items-center gap-2">
-                    <span
-                      className="h-1.5 w-1.5 rounded-full bg-coral"
-                      aria-hidden="true"
-                    />
+
                     <span className="font-label text-label-sm uppercase text-on-dark tabular-nums">
                       {currentStage.tag}
                     </span>
