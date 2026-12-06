@@ -1,20 +1,53 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '@/i18n/useI18n';
 import { animateFocusSwap, useLuxuryMotion } from '@/lib/useLuxuryMotion';
 import { Footer } from '../Footer';
-import { AddIcon, CheckIcon, RemoveIcon } from '../Icons';
+import { CheckIcon } from '../Icons';
 import { Navbar } from '../Navbar';
 import { QuickCallbackForm } from '../QuickCallbackForm';
+import { ScrollPinnedShowcase, type ShowcaseItem } from '../ScrollPinnedShowcase';
+
+const STAGE_IMAGES = [
+  { src: '/images/multifamily-rhineland.webp', objectPosition: 'center center' },
+  { src: '/images/gruenderzeit-facade.webp', objectPosition: 'center center' },
+  { src: '/images/apartment-interior.webp', objectPosition: 'center center' },
+  { src: '/images/gruenderzeit-facade.webp', objectPosition: 'center 35%' },
+] as const;
 
 export function HowItWorksView() {
   const { t } = useI18n();
   const [activeStage, setActiveStage] = useState(0);
-  const [openDetail, setOpenDetail] = useState<number | null>(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const stageCaptionRef = useRef<HTMLDivElement>(null);
   const didMountStageRef = useRef(false);
+
+  const stageShowcaseItems: ShowcaseItem[] = useMemo(
+    () =>
+      t.howItWorks.stages.map((stage, idx) => {
+        const media = STAGE_IMAGES[idx % STAGE_IMAGES.length] ?? STAGE_IMAGES[0];
+        const specs = [{ label: stage.spec1Label, value: stage.spec1Value, tabular: true }];
+        if (stage.spec2Label && stage.spec2Value) {
+          specs.push({
+            label: stage.spec2Label,
+            value: stage.spec2Value,
+            tabular: false,
+          });
+        }
+
+        return {
+          id: `stage-${idx}`,
+          title: stage.detailTitle,
+          description: stage.detailDescription,
+          specs,
+          imageSrc: media.src,
+          imageAlt: stage.imageAlt ?? t.howItWorks.heroImageAlt,
+          imageObjectPosition: media.objectPosition,
+        };
+      }),
+    [t.howItWorks.stages, t.howItWorks.heroImageAlt],
+  );
 
   useLuxuryMotion(rootRef);
 
@@ -146,94 +179,12 @@ export function HowItWorksView() {
           </div>
         </section>
 
-        {/* SECTION 3: Expandable 4-Stage Specification Rows */}
-        <section className="bg-surface py-20 lg:py-24 px-6 lg:px-12">
-          <div className="mx-auto max-w-[1280px] flex flex-col gap-10">
-            <h2
-              data-reveal-focus
-              className="font-headline text-headline-md text-on-surface"
-            >
-              {t.howItWorks.stagesDetailTitle}
-            </h2>
-
-            <div
-              data-stagger-group
-              className="divide-y divide-outline-subtle border-y border-outline-subtle"
-            >
-              {t.howItWorks.stages.map((stage, idx) => {
-                const isOpen = openDetail === idx;
-                return (
-                  <div
-                    key={stage.detailTitle}
-                    data-stagger-item
-                    className={isOpen ? 'py-8' : 'py-6'}
-                  >
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() =>
-                        setOpenDetail((curr) => (curr === idx ? null : idx))
-                      }
-                      className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
-                    >
-                      <h3 className="font-title text-title-lg text-on-surface tabular-nums">
-                        {stage.detailTitle}
-                      </h3>
-                      {isOpen ? (
-                        <RemoveIcon className="text-title-lg text-on-surface" />
-                      ) : (
-                        <AddIcon className="text-title-lg text-on-surface" />
-                      )}
-                    </button>
-
-                    {isOpen && (
-                      <div className="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                        {idx === 0 && (
-                          <div className="lg:col-span-4">
-                            <img
-                              src="/images/multifamily-rhineland.webp"
-                              alt={stage.imageAlt ?? t.howItWorks.heroImageAlt}
-                              className="h-48 w-full rounded-xl object-cover border border-outline-subtle"
-                            />
-                          </div>
-                        )}
-                        <div
-                          className={`${
-                            idx === 0 ? 'lg:col-span-8' : 'lg:col-span-12'
-                          } flex flex-col gap-6`}
-                        >
-                          <p className="font-body text-body-md text-on-surface-muted max-w-xl">
-                            {stage.detailDescription}
-                          </p>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-outline-subtle pt-5 max-w-2xl">
-                            <div className="flex flex-col gap-1">
-                              <span className="font-label text-label-sm uppercase text-on-surface-muted">
-                                {stage.spec1Label}
-                              </span>
-                              <span className="font-title text-title-md text-on-surface tabular-nums">
-                                {stage.spec1Value}
-                              </span>
-                            </div>
-                            {stage.spec2Label && stage.spec2Value && (
-                              <div className="flex flex-col gap-1">
-                                <span className="font-label text-label-sm uppercase text-on-surface-muted">
-                                  {stage.spec2Label}
-                                </span>
-                                <span className="font-title text-title-md text-on-surface">
-                                  {stage.spec2Value}
-                                </span>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+        {/* SECTION 3: Center-Pinned Sequential 4-Stage Specification Showcase */}
+        <ScrollPinnedShowcase
+          surface="white"
+          title={t.howItWorks.stagesDetailTitle}
+          items={stageShowcaseItems}
+        />
 
         {/* SECTION 4: Asymmetric 50/50 Split with Circular Crop */}
         <section className="bg-surface-stone border-y border-outline-subtle py-20 lg:py-24 px-6 lg:px-12">
