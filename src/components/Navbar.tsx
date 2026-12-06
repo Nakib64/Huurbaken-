@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import { Link, useRouter } from '@/i18n/navigation';
 import { routing, type Locale, type RouteKey } from '@/i18n/routing';
 import { useI18n } from '@/i18n/useI18n';
-import { HuurbakenLogo } from './HuurbakenLogo';
+import { HuurbakenLogo, HuurbakenMark } from './HuurbakenLogo';
 import {
   ArrowForwardIcon,
   CloseIcon,
@@ -338,22 +338,7 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
               isHomeActive ? waterdropActiveStyle : waterdropInactiveStyle
             }`}
           >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 28 28"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path
-                d="M4 24V7L14 3L24 7V24H17V15H11V24H4Z"
-                stroke="#254EDB"
-                strokeWidth="2.3"
-                strokeLinejoin="round"
-              />
-              <circle cx="20.5" cy="9.5" r="3.1" fill="#E85D3F" />
-            </svg>
+            <HuurbakenMark variant="light" size={24} />
             {isHomeActive && (
               <span
                 className="absolute top-2 right-2 h-2 w-2 rounded-full bg-coral shadow-[0_0_8px_rgba(232,93,63,0.6)]"

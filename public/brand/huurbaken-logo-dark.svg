@@ -1,0 +1,24 @@
+<svg width="240" height="44" viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(4 6)">
+    <circle cx="25.25" cy="7.25" r="5" fill="#E85D3F" fill-opacity="0.22" />
+    <path
+      d="M4.5 26.75V13.25L15 5.75L25.5 13.25V26.75H18.25V18H11.75V26.75H4.5Z"
+      stroke="#FFFFFF"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="25.25" cy="7.25" r="3.1" fill="#E85D3F" />
+  </g>
+  <text
+    x="46"
+    y="28.5"
+    fill="#FFFFFF"
+    font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif"
+    font-size="18"
+    font-weight="700"
+    letter-spacing="3.2"
+  >
+    HUURBAKEN
+  </text>
+</svg>

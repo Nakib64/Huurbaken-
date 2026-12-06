@@ -22,12 +22,27 @@ export async function buildPageMetadata(
     languages[loc] = getPathname({ href: pathname, locale: loc });
   }
 
+  const canonical = getPathname({ href: pathname, locale });
+
   return {
     title: meta.title,
     description: meta.description,
     alternates: {
-      canonical: getPathname({ href: pathname, locale }),
+      canonical,
       languages,
+    },
+    openGraph: {
+      title: meta.title,
+      description: meta.description,
+      type: 'website',
+      siteName: 'HUURBAKEN',
+      locale: locale === 'nl' ? 'nl_NL' : 'en_US',
+      url: canonical,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: meta.title,
+      description: meta.description,
     },
   };
 }
