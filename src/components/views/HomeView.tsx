@@ -2,16 +2,13 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useI18n } from '@/i18n/useI18n';
+import { animateFocusSwap, useLuxuryMotion } from '@/lib/useLuxuryMotion';
 import { AddIcon, ExpandMoreIcon, RemoveIcon } from '../Icons';
 import { Footer } from '../Footer';
 import { Navbar } from '../Navbar';
 import { QuickCallbackForm } from '../QuickCallbackForm';
 import { useSmoothScroll } from '../SmoothScrollProvider';
-
-gsap.registerPlugin(ScrollTrigger);
 
 type ScopeFilterKey = 'all' | 'apartments' | 'multiFamily' | 'portfolios';
 
@@ -38,72 +35,28 @@ export function HomeView() {
   const [prefilledCity, setPrefilledCity] = useState('');
 
   const pageRef = useRef<HTMLDivElement>(null);
-  const heroBgRef = useRef<HTMLImageElement>(null);
-  const wordmarkRef = useRef<HTMLSpanElement>(null);
-  const heroHeadlineRef = useRef<HTMLHeadingElement>(null);
+  const processCaptionRef = useRef<HTMLDivElement>(null);
+  const scopeListRef = useRef<HTMLDivElement>(null);
+  const didMountStepRef = useRef(false);
+  const didMountFilterRef = useRef(false);
+
+  useLuxuryMotion(pageRef);
 
   useEffect(() => {
-    const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const ctx = gsap.context(() => {
-        if (heroBgRef.current) {
-          gsap.fromTo(
-            heroBgRef.current,
-            { scale: 1.07 },
-            { scale: 1.0, duration: 1.35, ease: 'power3.out' },
-          );
-        }
+    if (!didMountStepRef.current) {
+      didMountStepRef.current = true;
+      return;
+    }
+    animateFocusSwap(processCaptionRef.current);
+  }, [activeStep]);
 
-        if (heroHeadlineRef.current) {
-          gsap.from(heroHeadlineRef.current, {
-            y: 24,
-            opacity: 0,
-            duration: 0.9,
-            ease: 'power4.out',
-          });
-        }
-
-        if (wordmarkRef.current) {
-          gsap.from(wordmarkRef.current, {
-            yPercent: 95,
-            duration: 1.0,
-            delay: 0.12,
-            ease: 'power4.out',
-          });
-        }
-
-        gsap.from('[data-scale-card]', {
-          y: 22,
-          opacity: 0,
-          duration: 0.7,
-          stagger: 0.08,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: '[data-scale-grid]',
-            start: 'top 84%',
-            once: true,
-          },
-        });
-
-        gsap.from('[data-metric-item]', {
-          y: 18,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.08,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: '[data-metrics-grid]',
-            start: 'top 86%',
-            once: true,
-          },
-        });
-      }, pageRef);
-
-      return () => ctx.revert();
-    });
-
-    return () => mm.revert();
-  }, []);
+  useEffect(() => {
+    if (!didMountFilterRef.current) {
+      didMountFilterRef.current = true;
+      return;
+    }
+    animateFocusSwap(scopeListRef.current);
+  }, [scopeFilter]);
 
   const currentStep = t.home.processSteps[activeStep] ?? t.home.processSteps[0];
 
@@ -122,9 +75,12 @@ export function HomeView() {
 
       {/* 1. HERO: Full-bleed rounded-edge architectural facade */}
       <section className="p-4 lg:p-6 bg-surface">
-        <div className="relative mx-auto max-w-[1400px] min-h-[760px] lg:min-h-[820px] overflow-hidden rounded-2xl border border-outline-subtle flex flex-col justify-between">
+        <div
+          data-hero-frame
+          className="relative mx-auto max-w-[1400px] min-h-[760px] lg:min-h-[820px] overflow-hidden rounded-2xl border border-outline-subtle flex flex-col justify-between will-change-transform"
+        >
           <img
-            ref={heroBgRef}
+            data-hero-bg
             src="/images/multifamily-rhineland.webp"
             alt={t.home.heroImageAlt}
             className="absolute inset-0 h-full w-full object-cover will-change-transform"
@@ -140,7 +96,7 @@ export function HomeView() {
           {/* Top-left crisp white headline */}
           <div className="relative z-10 px-6 lg:px-10 pt-12 pb-16 max-w-2xl">
             <h1
-              ref={heroHeadlineRef}
+              data-hero-focus
               className="font-display text-display-mobile lg:text-display text-on-dark text-balance"
             >
               {t.home.heroTitle}
@@ -151,6 +107,7 @@ export function HomeView() {
           <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8 px-6 lg:px-10 pt-8">
             <button
               type="button"
+              data-hero-float
               onClick={() => scrollTo('#lead-capture')}
               className="mb-6 lg:mb-10 inline-flex items-center gap-4 rounded-xl backdrop-blur-xl bg-black/45 border border-white/15 p-3 pr-5 text-left text-on-dark hover:bg-black/60 transition-colors duration-state-change cursor-pointer"
             >
@@ -177,7 +134,7 @@ export function HomeView() {
 
             <div className="overflow-hidden select-none leading-none -mb-3 lg:-mb-5">
               <span
-                ref={wordmarkRef}
+                data-hero-float
                 className="block font-display font-extrabold tracking-tight text-on-dark/95 text-[60px] sm:text-[108px] lg:text-[148px] leading-none will-change-transform"
               >
                 {t.home.heroWordmark}
@@ -190,13 +147,20 @@ export function HomeView() {
       {/* 2. CENTERED STATEMENT (#FFFFFF) */}
       <section id="approach" className="bg-surface py-24 lg:py-32 px-6">
         <div className="mx-auto max-w-3xl text-center flex flex-col items-center gap-6">
-          <span className="font-label text-label-sm uppercase text-on-surface-muted">
+          <span
+            data-reveal-focus
+            className="font-label text-label-sm uppercase text-on-surface-muted"
+          >
             {t.home.approachEyebrow}
           </span>
-          <h2 className="font-headline text-headline-md lg:text-headline-lg text-on-surface font-bold text-balance">
+          <h2
+            data-reveal-focus
+            className="font-headline text-headline-md lg:text-headline-lg text-on-surface font-bold text-balance"
+          >
             {t.home.approachStatement}
           </h2>
           <Link
+            data-reveal-focus
             href="/how-it-works"
             className="font-label text-label-lg text-on-surface underline underline-offset-4 hover:text-primary transition-colors duration-state-change"
           >
@@ -208,18 +172,21 @@ export function HomeView() {
       {/* 3. 4-CARD ROW ("Every property, regardless of scale") */}
       <section className="bg-surface pb-24 lg:pb-32 px-6 lg:px-12">
         <div className="mx-auto max-w-[1280px] flex flex-col gap-10">
-          <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+          <h2
+            data-reveal-focus
+            className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
+          >
             {t.home.scaleTitle}
           </h2>
 
           <div
-            data-scale-grid
+            data-stagger-group
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"
           >
             {t.home.scaleCards.map((card, idx) => (
               <article
                 key={card.num}
-                data-scale-card
+                data-stagger-item
                 className="rounded-xl border border-outline-subtle bg-surface p-7 min-h-[280px] flex flex-col justify-between gap-12 transition-colors duration-state-change hover:border-outline"
               >
                 <div className="flex items-start justify-between">
@@ -252,14 +219,18 @@ export function HomeView() {
       <section id="process" className="px-4 lg:px-6 bg-surface">
         <div className="relative mx-auto max-w-[1400px] min-h-[580px] overflow-hidden rounded-2xl border border-outline-subtle grid grid-cols-1 lg:grid-cols-2">
           <img
+            data-parallax-img
             src="/images/gruenderzeit-facade.webp"
             alt={t.home.processImageAlt}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover will-change-transform"
           />
           <div className="hidden lg:block" aria-hidden="true" />
 
           {/* Right 50% Dark Frosted Panel */}
-          <div className="relative z-10 backdrop-blur-xl bg-black/70 border-l border-white/15 p-8 lg:p-14 flex flex-col justify-between gap-10 text-on-dark">
+          <div
+            data-float-panel
+            className="relative z-10 backdrop-blur-xl bg-black/70 border-l border-white/15 p-8 lg:p-14 flex flex-col justify-between gap-10 text-on-dark"
+          >
             <div className="flex flex-col gap-3">
               <span className="font-label text-label-sm uppercase text-on-dark">
                 {t.home.processEyebrow}
@@ -286,7 +257,10 @@ export function HomeView() {
             </div>
 
             {currentStep && (
-              <div className="rounded-xl bg-black/50 border border-white/15 p-5 flex items-center justify-between gap-4">
+              <div
+                ref={processCaptionRef}
+                className="rounded-xl bg-black/50 border border-white/15 p-5 flex items-center justify-between gap-4"
+              >
                 <div className="flex flex-col gap-1">
                   <div className="inline-flex items-center gap-2">
                     <span
@@ -318,7 +292,7 @@ export function HomeView() {
       <section className="bg-surface-stone py-24 lg:py-32 px-6 lg:px-12 mt-20">
         <div className="mx-auto max-w-[1280px] flex flex-col gap-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="flex flex-col gap-3">
+            <div data-reveal-focus className="flex flex-col gap-3">
               <span className="font-label text-label-sm uppercase text-on-surface-muted">
                 {t.home.scopeEyebrow}
               </span>
@@ -362,11 +336,19 @@ export function HomeView() {
             </div>
           </div>
 
-          <div className="divide-y divide-outline-subtle border-y border-outline-subtle">
+          <div
+            ref={scopeListRef}
+            data-stagger-group
+            className="divide-y divide-outline-subtle border-y border-outline-subtle"
+          >
             {filteredScopeRows.map((row, idx) => {
               const isOpen = expandedRow === row.num;
               return (
-                <div key={row.num} className={isOpen ? 'py-8' : 'py-6'}>
+                <div
+                  key={row.num}
+                  data-stagger-item
+                  className={isOpen ? 'py-8' : 'py-6'}
+                >
                   <button
                     type="button"
                     aria-expanded={isOpen}
@@ -443,7 +425,10 @@ export function HomeView() {
       {/* 6. ASYMMETRIC SPLIT ("A calmer way to sell") */}
       <section className="bg-surface py-24 lg:py-32 px-6 lg:px-12">
         <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-5 flex flex-col items-center text-center gap-8 px-4">
+          <div
+            data-reveal-focus
+            className="lg:col-span-5 flex flex-col items-center text-center gap-8 px-4"
+          >
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
               {t.home.splitTitle}
             </h2>
@@ -463,12 +448,13 @@ export function HomeView() {
             </Link>
           </div>
 
-          <div className="lg:col-span-7">
+          <div data-float-panel className="lg:col-span-7">
             <div className="overflow-hidden rounded-2xl border border-outline-subtle">
               <img
+                data-parallax-img
                 src="/images/apartment-interior.webp"
                 alt={t.home.splitTallAlt}
-                className="h-[420px] lg:h-[580px] w-full object-cover"
+                className="h-[420px] lg:h-[580px] w-full object-cover will-change-transform"
               />
             </div>
           </div>
@@ -478,20 +464,26 @@ export function HomeView() {
       {/* 7. 4-COLUMN TABULAR METRICS */}
       <section className="bg-surface-stone border-y border-outline-subtle py-24 px-6 lg:px-12">
         <div className="mx-auto max-w-[1280px] flex flex-col items-center gap-14">
-          <span className="font-label text-label-sm uppercase text-on-surface-muted">
+          <span
+            data-reveal-focus
+            className="font-label text-label-sm uppercase text-on-surface-muted"
+          >
             {t.home.metricsEyebrow}
           </span>
           <div
-            data-metrics-grid
+            data-stagger-group
             className="w-full grid grid-cols-2 lg:grid-cols-4 gap-10 text-center"
           >
             {t.home.metrics.map((metric) => (
               <div
                 key={metric.label}
-                data-metric-item
+                data-stagger-item
                 className="flex flex-col items-center gap-2"
               >
-                <span className="font-display text-headline-lg lg:text-display text-on-surface tabular-nums">
+                <span
+                  data-counter={metric.value}
+                  className="font-display text-headline-lg lg:text-display text-on-surface tabular-nums"
+                >
                   {metric.value}
                 </span>
                 <span className="font-body text-body-sm text-on-surface-muted">
@@ -506,13 +498,24 @@ export function HomeView() {
       {/* 8. CENTERED FAQ */}
       <section id="faq" className="bg-surface py-24 lg:py-32 px-6">
         <div className="mx-auto max-w-3xl flex flex-col gap-12">
-          <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-center">
+          <h2
+            data-reveal-focus
+            className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-center"
+          >
             {t.home.faqTitle}
           </h2>
 
-          <div className="divide-y divide-outline-subtle border-y border-outline-subtle">
+          <div
+            data-stagger-group
+            className="divide-y divide-outline-subtle border-y border-outline-subtle"
+          >
             {t.home.faqItems.map((item, idx) => (
-              <details key={item.question} className="group py-6" open={idx === 0}>
+              <details
+                key={item.question}
+                data-stagger-item
+                className="group py-6"
+                open={idx === 0}
+              >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
                   <span>{item.question}</span>
                   <ExpandMoreIcon className="text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" />
@@ -530,14 +533,18 @@ export function HomeView() {
       <section id="lead-capture" className="px-4 lg:px-6 bg-surface">
         <div className="relative mx-auto max-w-[1400px] min-h-[600px] overflow-hidden rounded-2xl border border-outline-subtle grid grid-cols-1 lg:grid-cols-2">
           <img
+            data-parallax-img
             src="/images/multifamily-rhineland.webp"
             alt={t.home.bottomCtaImageAlt}
-            className="absolute inset-0 h-full w-full object-cover object-[center_75%]"
+            className="absolute inset-0 h-full w-full object-cover object-[center_75%] will-change-transform"
           />
           <div className="hidden lg:block" aria-hidden="true" />
 
           {/* Right 50% Dark Frosted Blur Panel with Quick Callback Form */}
-          <div className="relative z-10 backdrop-blur-xl bg-black/55 border-l border-white/15 p-8 lg:p-14 flex flex-col justify-center gap-6 text-on-dark">
+          <div
+            data-float-panel
+            className="relative z-10 backdrop-blur-xl bg-black/55 border-l border-white/15 p-8 lg:p-14 flex flex-col justify-center gap-6 text-on-dark"
+          >
             <div className="flex flex-col gap-2">
               <div className="inline-flex items-center gap-2">
                 <span

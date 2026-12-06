@@ -33,10 +33,13 @@ export function SmoothScrollProvider({
       return;
     }
 
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     const lenis = new Lenis({
-      lerp: 0.08,
+      lerp: 0.068,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.4,
     });
 
     lenisRef.current = lenis;

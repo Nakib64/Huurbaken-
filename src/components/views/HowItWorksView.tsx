@@ -1,37 +1,30 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useI18n } from '@/i18n/useI18n';
+import { animateFocusSwap, useLuxuryMotion } from '@/lib/useLuxuryMotion';
 import { Footer } from '../Footer';
 import { AddIcon, CheckIcon, RemoveIcon } from '../Icons';
 import { Navbar } from '../Navbar';
 import { QuickCallbackForm } from '../QuickCallbackForm';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function HowItWorksView() {
   const { t } = useI18n();
   const [activeStage, setActiveStage] = useState(0);
   const [openDetail, setOpenDetail] = useState<number | null>(0);
   const rootRef = useRef<HTMLDivElement>(null);
+  const stageCaptionRef = useRef<HTMLDivElement>(null);
+  const didMountStageRef = useRef(false);
+
+  useLuxuryMotion(rootRef);
 
   useEffect(() => {
-    const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const ctx = gsap.context(() => {
-        gsap.from('[data-hiw-hero]', {
-          y: 18,
-          opacity: 0,
-          duration: 0.75,
-          ease: 'power3.out',
-        });
-      }, rootRef);
-      return () => ctx.revert();
-    });
-    return () => mm.revert();
-  }, []);
+    if (!didMountStageRef.current) {
+      didMountStageRef.current = true;
+      return;
+    }
+    animateFocusSwap(stageCaptionRef.current);
+  }, [activeStage]);
 
   const currentStage = t.howItWorks.stages[activeStage] ?? t.howItWorks.stages[0];
 
@@ -43,28 +36,41 @@ export function HowItWorksView() {
         {/* SECTION 1: Editorial Header + Rounded Hero Strip */}
         <section className="bg-surface pt-16 lg:pt-24 pb-20 px-6 lg:px-12">
           <div className="mx-auto max-w-[1280px] flex flex-col items-center gap-12">
-            <div
-              data-hiw-hero
-              className="max-w-[620px] text-center flex flex-col items-center gap-4"
-            >
-              <span className="font-label text-label-sm uppercase text-on-surface-muted">
+            <div className="max-w-[620px] text-center flex flex-col items-center gap-4">
+              <span
+                data-hero-focus
+                className="font-label text-label-sm uppercase text-on-surface-muted"
+              >
                 {t.howItWorks.eyebrow}
               </span>
-              <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              <h1
+                data-hero-focus
+                className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance"
+              >
                 {t.howItWorks.title}
               </h1>
-              <p className="font-body text-body-lg text-on-surface-muted text-pretty">
+              <p
+                data-hero-focus
+                className="font-body text-body-lg text-on-surface-muted text-pretty"
+              >
                 {t.howItWorks.description}
               </p>
             </div>
 
-            <div className="relative w-full overflow-hidden rounded-2xl border border-outline-subtle">
+            <div
+              data-hero-frame
+              className="relative w-full overflow-hidden rounded-2xl border border-outline-subtle will-change-transform"
+            >
               <img
+                data-hero-bg
                 src="/images/gruenderzeit-facade.webp"
                 alt={t.howItWorks.heroImageAlt}
-                className="h-[360px] lg:h-[520px] w-full object-cover"
+                className="h-[360px] lg:h-[520px] w-full object-cover will-change-transform"
               />
-              <div className="absolute bottom-6 left-6 inline-flex items-center gap-2.5 rounded-full backdrop-blur-xl bg-black/65 border border-white/15 px-5 py-2.5 text-on-dark">
+              <div
+                data-hero-float
+                className="absolute bottom-6 left-6 inline-flex items-center gap-2.5 rounded-full backdrop-blur-xl bg-black/65 border border-white/15 px-5 py-2.5 text-on-dark"
+              >
                 <span
                   className="h-2 w-2 rounded-full bg-coral"
                   aria-hidden="true"
@@ -81,13 +87,17 @@ export function HowItWorksView() {
         <section className="px-4 lg:px-6 bg-surface pb-20">
           <div className="relative mx-auto max-w-[1400px] min-h-[560px] overflow-hidden rounded-2xl border border-outline-subtle grid grid-cols-1 lg:grid-cols-2">
             <img
+              data-parallax-img
               src="/images/apartment-interior.webp"
               alt={t.howItWorks.timelineImageAlt}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover will-change-transform"
             />
             <div className="hidden lg:block" aria-hidden="true" />
 
-            <div className="relative z-10 backdrop-blur-xl bg-black/70 border-l border-white/15 p-8 lg:p-14 flex flex-col justify-between gap-10 text-on-dark">
+            <div
+              data-float-panel
+              className="relative z-10 backdrop-blur-xl bg-black/70 border-l border-white/15 p-8 lg:p-14 flex flex-col justify-between gap-10 text-on-dark"
+            >
               <div className="flex flex-col gap-3">
                 <span className="font-label text-label-sm uppercase text-on-dark">
                   {t.howItWorks.timelineEyebrow}
@@ -114,7 +124,10 @@ export function HowItWorksView() {
               </div>
 
               {currentStage && (
-                <div className="rounded-xl bg-black/50 border border-white/15 p-5 flex flex-col gap-1.5">
+                <div
+                  ref={stageCaptionRef}
+                  className="rounded-xl bg-black/50 border border-white/15 p-5 flex flex-col gap-1.5"
+                >
                   <div className="inline-flex items-center gap-2">
                     <span
                       className="h-1.5 w-1.5 rounded-full bg-coral"
@@ -136,16 +149,23 @@ export function HowItWorksView() {
         {/* SECTION 3: Expandable 4-Stage Specification Rows */}
         <section className="bg-surface py-20 lg:py-24 px-6 lg:px-12">
           <div className="mx-auto max-w-[1280px] flex flex-col gap-10">
-            <h2 className="font-headline text-headline-md text-on-surface">
+            <h2
+              data-reveal-focus
+              className="font-headline text-headline-md text-on-surface"
+            >
               {t.howItWorks.stagesDetailTitle}
             </h2>
 
-            <div className="divide-y divide-outline-subtle border-y border-outline-subtle">
+            <div
+              data-stagger-group
+              className="divide-y divide-outline-subtle border-y border-outline-subtle"
+            >
               {t.howItWorks.stages.map((stage, idx) => {
                 const isOpen = openDetail === idx;
                 return (
                   <div
                     key={stage.detailTitle}
+                    data-stagger-item
                     className={isOpen ? 'py-8' : 'py-6'}
                   >
                     <button
@@ -218,7 +238,10 @@ export function HowItWorksView() {
         {/* SECTION 4: Asymmetric 50/50 Split with Circular Crop */}
         <section className="bg-surface-stone border-y border-outline-subtle py-20 lg:py-24 px-6 lg:px-12">
           <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 flex flex-col items-center text-center gap-6 px-4">
+            <div
+              data-reveal-focus
+              className="lg:col-span-6 flex flex-col items-center text-center gap-6 px-4"
+            >
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
                 {t.howItWorks.prepTitle}
               </h2>
@@ -230,10 +253,14 @@ export function HowItWorksView() {
               <p className="font-body text-body-md text-on-surface-muted max-w-md">
                 {t.howItWorks.prepDescription}
               </p>
-              <ul className="w-full max-w-md divide-y divide-outline-subtle border-y border-outline-subtle text-left">
+              <ul
+                data-stagger-group
+                className="w-full max-w-md divide-y divide-outline-subtle border-y border-outline-subtle text-left"
+              >
                 {t.howItWorks.prepChecklist.map((item) => (
                   <li
                     key={item}
+                    data-stagger-item
                     className="py-3.5 flex items-center justify-between font-body text-body-md text-on-surface"
                   >
                     <span>{item}</span>
@@ -243,12 +270,13 @@ export function HowItWorksView() {
               </ul>
             </div>
 
-            <div className="lg:col-span-6">
+            <div data-float-panel className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-outline-subtle">
                 <img
+                  data-parallax-img
                   src="/images/apartment-interior.webp"
                   alt={t.howItWorks.prepTallAlt}
-                  className="h-[420px] lg:h-[540px] w-full object-cover"
+                  className="h-[420px] lg:h-[540px] w-full object-cover will-change-transform"
                 />
               </div>
             </div>
@@ -259,12 +287,16 @@ export function HowItWorksView() {
         <section className="p-4 lg:p-6 bg-surface">
           <div className="relative mx-auto max-w-[1400px] min-h-[520px] overflow-hidden rounded-2xl border border-outline-subtle grid grid-cols-1 lg:grid-cols-2">
             <img
+              data-parallax-img
               src="/images/multifamily-rhineland.webp"
               alt={t.howItWorks.bottomImageAlt}
-              className="absolute inset-0 h-full w-full object-cover object-[center_75%]"
+              className="absolute inset-0 h-full w-full object-cover object-[center_75%] will-change-transform"
             />
             <div className="hidden lg:block" aria-hidden="true" />
-            <div className="relative z-10 backdrop-blur-xl bg-black/70 border-l border-white/15 p-8 lg:p-14 flex flex-col justify-center gap-6 text-on-dark">
+            <div
+              data-float-panel
+              className="relative z-10 backdrop-blur-xl bg-black/70 border-l border-white/15 p-8 lg:p-14 flex flex-col justify-center gap-6 text-on-dark"
+            >
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-dark">
                 {t.howItWorks.bottomTitle}
               </h2>

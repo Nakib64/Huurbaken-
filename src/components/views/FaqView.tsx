@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { useI18n } from '@/i18n/useI18n';
+import { animateFocusSwap, useLuxuryMotion } from '@/lib/useLuxuryMotion';
 import { Footer } from '../Footer';
 import { ArrowForwardIcon, ExpandMoreIcon, SearchIcon } from '../Icons';
 import { Navbar } from '../Navbar';
@@ -20,6 +21,19 @@ export function FaqView() {
   const { t } = useI18n();
   const [activeTopic, setActiveTopic] = useState<FaqTopicKey>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const rootRef = useRef<HTMLDivElement>(null);
+  const faqListRef = useRef<HTMLDivElement>(null);
+  const didMountTopicRef = useRef(false);
+
+  useLuxuryMotion(rootRef);
+
+  useEffect(() => {
+    if (!didMountTopicRef.current) {
+      didMountTopicRef.current = true;
+      return;
+    }
+    animateFocusSwap(faqListRef.current);
+  }, [activeTopic]);
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -36,20 +50,29 @@ export function FaqView() {
   }, [t.faq.items, activeTopic, searchQuery]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface">
+    <div ref={rootRef} className="min-h-screen flex flex-col bg-surface">
       <Navbar variant="subpage" />
 
       <main id="faq-top" className="flex-1">
         {/* SECTION 1: Minimal Centered Header */}
         <section className="bg-surface pt-16 lg:pt-24 pb-16 px-6 lg:px-12 border-b border-outline-subtle">
           <div className="mx-auto max-w-2xl text-center flex flex-col items-center gap-4">
-            <span className="font-label text-label-sm uppercase text-on-surface-muted">
+            <span
+              data-hero-focus
+              className="font-label text-label-sm uppercase text-on-surface-muted"
+            >
               {t.faq.eyebrow}
             </span>
-            <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            <h1
+              data-hero-focus
+              className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
+            >
               {t.faq.title}
             </h1>
-            <p className="font-body text-body-lg text-on-surface-muted">
+            <p
+              data-hero-focus
+              className="font-body text-body-lg text-on-surface-muted"
+            >
               {t.faq.description}
             </p>
           </div>
@@ -59,7 +82,10 @@ export function FaqView() {
         <section className="bg-surface-stone py-16 lg:py-24 px-6 lg:px-12">
           <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left Sticky Column (4 cols) */}
-            <aside className="lg:col-span-4 lg:sticky lg:top-24 rounded-2xl border border-outline-subtle bg-surface p-8 flex flex-col gap-6">
+            <aside
+              data-hero-float
+              className="lg:col-span-4 lg:sticky lg:top-24 rounded-2xl border border-outline-subtle bg-surface p-8 flex flex-col gap-6"
+            >
               <img
                 src="/images/apartment-interior.webp"
                 alt={t.faq.asideImageAlt}
@@ -124,41 +150,47 @@ export function FaqView() {
                 })}
               </div>
 
-              {filteredItems.length > 0 ? (
-                <div className="rounded-2xl border border-outline-subtle bg-surface divide-y divide-outline-subtle px-8">
-                  {filteredItems.map((item, idx) => (
-                    <details
-                      key={item.question}
-                      className="group py-6"
-                      open={idx === 0 && activeTopic === 'all' && !searchQuery}
-                    >
-                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
-                        <span>{item.question}</span>
-                        <ExpandMoreIcon className="text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" />
-                      </summary>
-                      <p className="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
-                        {item.answer}
-                      </p>
-                    </details>
-                  ))}
-                </div>
-              ) : (
-                <div className="rounded-2xl border border-outline-subtle bg-surface p-10 text-center flex flex-col items-center gap-4">
-                  <p className="font-body text-body-md text-on-surface-muted">
-                    {t.faq.emptyState}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveTopic('all');
-                      setSearchQuery('');
-                    }}
-                    className="rounded-full border border-outline-subtle bg-surface px-5 py-2.5 font-label text-label-md text-on-surface hover:border-on-surface transition-colors duration-state-change cursor-pointer"
+              <div ref={faqListRef}>
+                {filteredItems.length > 0 ? (
+                  <div
+                    data-stagger-group
+                    className="rounded-2xl border border-outline-subtle bg-surface divide-y divide-outline-subtle px-8"
                   >
-                    {t.faq.emptyClear}
-                  </button>
-                </div>
-              )}
+                    {filteredItems.map((item, idx) => (
+                      <details
+                        key={item.question}
+                        data-stagger-item
+                        className="group py-6"
+                        open={idx === 0 && activeTopic === 'all' && !searchQuery}
+                      >
+                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-title text-title-lg text-on-surface">
+                          <span>{item.question}</span>
+                          <ExpandMoreIcon className="text-title-lg text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change" />
+                        </summary>
+                        <p className="pt-3 pr-8 font-body text-body-md text-on-surface-muted">
+                          {item.answer}
+                        </p>
+                      </details>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="rounded-2xl border border-outline-subtle bg-surface p-10 text-center flex flex-col items-center gap-4">
+                    <p className="font-body text-body-md text-on-surface-muted">
+                      {t.faq.emptyState}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveTopic('all');
+                        setSearchQuery('');
+                      }}
+                      className="rounded-full border border-outline-subtle bg-surface px-5 py-2.5 font-label text-label-md text-on-surface hover:border-on-surface transition-colors duration-state-change cursor-pointer"
+                    >
+                      {t.faq.emptyClear}
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </section>
@@ -167,12 +199,16 @@ export function FaqView() {
         <section className="p-4 lg:p-6 bg-surface">
           <div className="relative mx-auto max-w-[1400px] min-h-[420px] overflow-hidden rounded-2xl border border-outline-subtle grid grid-cols-1 lg:grid-cols-2">
             <img
+              data-parallax-img
               src="/images/gruenderzeit-facade.webp"
               alt={t.faq.bottomImageAlt}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover will-change-transform"
             />
             <div className="hidden lg:block" aria-hidden="true" />
-            <div className="relative z-10 backdrop-blur-xl bg-black/70 border-l border-white/15 p-8 lg:p-14 flex flex-col justify-center gap-6 text-on-dark">
+            <div
+              data-float-panel
+              className="relative z-10 backdrop-blur-xl bg-black/70 border-l border-white/15 p-8 lg:p-14 flex flex-col justify-center gap-6 text-on-dark"
+            >
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-dark">
                 {t.faq.bottomTitle}
               </h2>

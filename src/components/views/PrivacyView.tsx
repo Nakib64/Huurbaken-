@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useI18n } from '@/i18n/useI18n';
+import { useLuxuryMotion } from '@/lib/useLuxuryMotion';
 import { Footer } from '../Footer';
 import { Navbar } from '../Navbar';
 import { useSmoothScroll } from '../SmoothScrollProvider';
@@ -10,6 +11,9 @@ export function PrivacyView() {
   const { t } = useI18n();
   const { scrollTo } = useSmoothScroll();
   const [activeId, setActiveId] = useState('sec-01');
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useLuxuryMotion(rootRef);
 
   const handleJump = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
@@ -18,7 +22,7 @@ export function PrivacyView() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface">
+    <div ref={rootRef} className="min-h-screen flex flex-col bg-surface">
       <Navbar variant="subpage" />
 
       <main className="flex-1">
@@ -26,16 +30,28 @@ export function PrivacyView() {
         <section className="bg-surface pt-16 pb-12 px-6 lg:px-12 border-b border-outline-subtle">
           <div className="mx-auto max-w-[1280px]">
             <div className="flex flex-col gap-4 max-w-3xl">
-              <span className="font-label text-label-sm uppercase text-on-surface-muted">
+              <span
+                data-hero-focus
+                className="font-label text-label-sm uppercase text-on-surface-muted"
+              >
                 {t.privacy.eyebrow}
               </span>
-              <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              <h1
+                data-hero-focus
+                className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
+              >
                 {t.privacy.title}
               </h1>
-              <p className="font-body text-body-lg text-on-surface-muted">
+              <p
+                data-hero-focus
+                className="font-body text-body-lg text-on-surface-muted"
+              >
                 {t.privacy.description}
               </p>
-              <span className="font-body text-body-sm text-on-surface-muted tabular-nums pt-2">
+              <span
+                data-hero-focus
+                className="font-body text-body-sm text-on-surface-muted tabular-nums pt-2"
+              >
                 {t.privacy.metaNote}
               </span>
             </div>
@@ -46,7 +62,10 @@ export function PrivacyView() {
         <section className="bg-surface py-16 lg:py-20 px-6 lg:px-12">
           <div className="mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left Sticky Sidebar (4 cols) */}
-            <aside className="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-4">
+            <aside
+              data-hero-float
+              className="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-4"
+            >
               <span className="font-label text-label-sm uppercase text-on-surface-muted">
                 {t.privacy.contentsLabel}
               </span>
@@ -86,11 +105,15 @@ export function PrivacyView() {
             </aside>
 
             {/* Right Reading Column (8 cols) */}
-            <div className="lg:col-span-8 max-w-[65ch] flex flex-col gap-12">
+            <div
+              data-stagger-group
+              className="lg:col-span-8 max-w-[65ch] flex flex-col gap-12"
+            >
               {t.privacy.sections.map((sec) => (
                 <article
                   key={sec.id}
                   id={sec.id}
+                  data-stagger-item
                   className="border-t border-outline-subtle pt-6 flex flex-col gap-3 scroll-mt-24"
                 >
                   <span className="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">
@@ -107,6 +130,7 @@ export function PrivacyView() {
 
               <article
                 id="impressum"
+                data-float-panel
                 className="rounded-2xl border border-outline-subtle bg-surface-stone p-8 flex flex-col gap-4 scroll-mt-24"
               >
                 <span className="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">
