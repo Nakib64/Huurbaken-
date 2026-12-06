@@ -6,6 +6,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { routing, type Locale, type RouteKey } from '@/i18n/routing';
 import { useI18n } from '@/i18n/useI18n';
 import { HuurbakenLogo, HuurbakenMark } from './HuurbakenLogo';
+import { MobileSpeechMenu } from './MobileSpeechMenu';
 import {
   ArrowForwardIcon,
   CloseIcon,
@@ -96,7 +97,11 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [variant]);
 
-  // Close mobile drawer on Escape and prevent background scroll while open
+  // Close mobile speech menu on route change or Escape key
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
   useEffect(() => {
     if (!mobileOpen) return;
 
@@ -106,14 +111,8 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
       }
     };
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileOpen]);
 
   // GSAP delayed, silky curved bend-to-right-column transition on desktop (>= 1024px)
@@ -464,17 +463,26 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
   /**
    * Dedicated mobile & tablet navigation experience (< 1024px):
    * - Clean single-row header bar that adapts between translucent dark (Hero top) and light frosted glass
-   * - Full-height frosted glass navigation sheet drawer with large 48px touch rows
+   * - High-rounded speech-bubble popover anchored directly under the top-right hamburger icon
    */
   const renderMobileNav = () => {
     const isHeroUnscrolled = variant === 'hero' && !scrolled;
+    const mobileItems = (
+      variant === 'minimal' ? (['home', 'contact'] as const) : NAV_ROUTE_KEYS
+    ).map((key) => ({
+      key,
+      label: navLabels[key],
+      href: toPathname(key),
+      isActive: activeRouteKey === key,
+      icon: getRouteIcon(key),
+    }));
 
     return (
       <div className="lg:hidden">
         <header
           className={`${
             variant === 'hero' ? 'fixed top-0 inset-x-0' : 'sticky top-0'
-          } z-40 transition-all duration-300 ease-out ${
+          } z-50 transition-all duration-300 ease-out ${
             isHeroUnscrolled
               ? 'bg-transparent border-b border-transparent'
               : 'bg-surface/92 backdrop-blur-2xl backdrop-saturate-150 border-b border-outline-subtle shadow-[0_8px_28px_rgba(20,22,21,0.06)]'
@@ -514,136 +522,43 @@ export function Navbar({ variant = 'subpage' }: NavbarProps) {
                 </button>
               )}
 
-              <button
-                type="button"
-                onClick={() => setMobileOpen((prev) => !prev)}
-                aria-expanded={mobileOpen}
-                aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-                className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-200 cursor-pointer ${
-                  isHeroUnscrolled
-                    ? 'border-white/25 bg-black/35 text-on-dark backdrop-blur-md'
-                    : 'border-outline-subtle bg-surface text-on-surface'
-                }`}
-              >
-                {mobileOpen ? (
-                  <CloseIcon className="text-title-lg" />
-                ) : (
-                  <MenuIcon className="text-title-lg" />
-                )}
-              </button>
+              {/* Anchored Hamburger / Close Button + Speech Bubble Popover */}
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen((prev) => !prev)}
+                  aria-expanded={mobileOpen}
+                  aria-controls="mobile-speech-menu"
+                  aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
+                  className={`relative z-50 inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 cursor-pointer ${
+                    isHeroUnscrolled
+                      ? mobileOpen
+                        ? 'border-white/70 bg-white text-on-surface shadow-[0_6px_18px_rgba(15,23,42,0.2)]'
+                        : 'border-white/25 bg-black/35 text-on-dark backdrop-blur-md'
+                      : mobileOpen
+                        ? 'border-primary/35 bg-primary text-on-primary shadow-[0_6px_18px_rgba(37,78,219,0.28)]'
+                        : 'border-outline-subtle bg-surface text-on-surface'
+                  }`}
+                >
+                  {mobileOpen ? (
+                    <CloseIcon className="text-title-lg" />
+                  ) : (
+                    <MenuIcon className="text-title-lg" />
+                  )}
+                </button>
+
+                <MobileSpeechMenu
+                  open={mobileOpen}
+                  onClose={() => setMobileOpen(false)}
+                  items={mobileItems}
+                  ctaLabel={variant === 'hero' ? t.nav.ctaHome : t.nav.ctaSubpage}
+                  onCtaClick={handleMobilePrimaryCta}
+                  privacyLabel={t.footer.privacyLabel}
+                />
+              </div>
             </div>
           </div>
         </header>
-
-        {/* Full-screen Frosted Glass Mobile Sheet Drawer */}
-        {mobileOpen && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation drawer"
-            className="fixed inset-0 z-50 flex flex-col justify-between bg-surface/96 backdrop-blur-2xl backdrop-saturate-150 px-5 pt-4 pb-6 overflow-y-auto"
-          >
-            <div className="flex flex-col gap-6">
-              {/* Sheet Top Bar */}
-              <div className="flex items-center justify-between gap-3 border-b border-outline-subtle pb-4">
-                <Link
-                  href="/"
-                  aria-label="HUURBAKEN"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  <HuurbakenLogo variant="light" size="sm" />
-                </Link>
-                <div className="flex items-center gap-2">
-                  <LanguageSwitcher variant="light" />
-                  <button
-                    type="button"
-                    onClick={() => setMobileOpen(false)}
-                    aria-label={t.nav.closeMenu}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-subtle bg-surface-stone text-on-surface cursor-pointer"
-                  >
-                    <CloseIcon className="text-title-lg" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Large Touch-Friendly Route Rows */}
-              {variant !== 'minimal' && (
-                <nav
-                  aria-label="Mobile navigation"
-                  className="flex flex-col gap-2"
-                >
-                  {NAV_ROUTE_KEYS.map((key) => {
-                    const isActive = activeRouteKey === key;
-                    return (
-                      <Link
-                        key={key}
-                        href={toPathname(key)}
-                        onClick={() => setMobileOpen(false)}
-                        aria-current={isActive ? 'page' : undefined}
-                        className={`flex items-center justify-between rounded-2xl border px-4 py-3.5 transition-colors ${
-                          isActive
-                            ? 'border-primary/25 bg-surface-stone text-on-surface shadow-[0_4px_14px_rgba(37,78,219,0.08)]'
-                            : 'border-transparent bg-surface text-on-surface-muted hover:bg-surface-stone/70 hover:text-on-surface'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3.5">
-                          <span
-                            className={`flex h-9 w-9 items-center justify-center rounded-full border ${
-                              isActive
-                                ? 'border-primary/30 bg-surface text-primary'
-                                : 'border-outline-subtle bg-surface-stone text-on-surface-muted'
-                            }`}
-                          >
-                            {getRouteIcon(key)}
-                          </span>
-                          <span className="font-title text-title-md text-on-surface">
-                            {navLabels[key]}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          {isActive && (
-                            <span
-                              className="h-2 w-2 rounded-full bg-coral"
-                              aria-hidden="true"
-                            />
-                          )}
-                          <ArrowForwardIcon className="text-title-md text-on-surface-muted" />
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </nav>
-              )}
-            </div>
-
-            {/* Bottom Action Stack */}
-            <div className="flex flex-col gap-3 border-t border-outline-subtle pt-5 mt-6">
-              <button
-                type="button"
-                onClick={handleMobilePrimaryCta}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 font-label text-label-lg text-on-primary hover:bg-primary-hover transition-colors cursor-pointer"
-              >
-                <span>
-                  {variant === 'hero' ? t.nav.ctaHome : t.nav.ctaSubpage}
-                </span>
-                <ArrowForwardIcon className="text-title-md" />
-              </button>
-
-              <div className="flex items-center justify-between px-1 pt-1">
-                <Link
-                  href="/privacy"
-                  onClick={() => setMobileOpen(false)}
-                  className="font-body text-body-sm text-on-surface-muted hover:text-on-surface"
-                >
-                  {t.footer.privacyLabel}
-                </Link>
-                <span className="font-body text-body-sm text-on-surface-muted">
-                  {t.footer.cities}
-                </span>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     );
   };
