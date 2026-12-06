@@ -22,6 +22,7 @@ interface SmtpConfig {
   host: string;
   port: number;
   secure: boolean;
+  requireTLS: boolean;
   user: string;
   pass: string;
   from: string;
@@ -95,7 +96,16 @@ export function getSmtpConfig(): SmtpConfig | null {
   }
 
   const port = parsePort(process.env.SMTP_PORT?.trim());
-  const secure = parseBoolean(process.env.SMTP_SECURE, port === 465);
+  const requestedSecure = parseBoolean(process.env.SMTP_SECURE, port === 465);
+  // Ports 587 / 25 / 2525 negotiate STARTTLS rather than implicit TLS on connect.
+  const isStartTlsPort = port === 587 || port === 25 || port === 2525;
+  if (requestedSecure && isStartTlsPort) {
+    console.warn(
+      `[inquiry/smtp] Port ${port} uses STARTTLS instead of implicit TLS; overriding secure=false with requireTLS=true.`,
+    );
+  }
+  const secure = isStartTlsPort ? false : requestedSecure;
+  const requireTLS = port === 587 || (!secure && requestedSecure);
   const from = sanitizeHeaderValue(
     process.env.SMTP_FROM?.trim() || `HUURBAKEN <${user}>`,
   );
@@ -106,6 +116,7 @@ export function getSmtpConfig(): SmtpConfig | null {
     host,
     port,
     secure,
+    requireTLS,
     user,
     pass,
     from,
@@ -314,6 +325,7 @@ export async function sendInquiryViaSmtp(
     host: config.host,
     port: config.port,
     secure: config.secure,
+    requireTLS: config.requireTLS,
     auth: {
       user: config.user,
       pass: config.pass,

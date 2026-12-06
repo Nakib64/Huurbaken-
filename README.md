@@ -6,10 +6,69 @@ Built with Next.js App Router, Tailwind CSS v4, `next-intl`, GSAP (`ScrollTrigge
 
 ---
 
+## Brand Identity (Logo, Color Palette & Typography)
+
+### Logo Files
+
+<p align="left">
+  <img src="public/brand/huurbaken-logo-light.svg" alt="HUURBAKEN Primary Light Lockup" height="44" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="public/brand/huurbaken-mark.svg" alt="HUURBAKEN Geometric Mark" height="44" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="public/favicon.svg" alt="HUURBAKEN App Icon / Favicon" height="44" />
+</p>
+
+| Asset / Component | Location | Usage |
+| --- | --- | --- |
+| Primary Light Logo Lockup | [`public/brand/huurbaken-logo-light.svg`](public/brand/huurbaken-logo-light.svg) | Horizontal SVG lockup for light gallery surfaces & JSON-LD metadata |
+| Primary Dark Logo Lockup | [`public/brand/huurbaken-logo-dark.svg`](public/brand/huurbaken-logo-dark.svg) | Inverted white SVG lockup for dark backgrounds |
+| Geometric Emblem (Light) | [`public/brand/huurbaken-mark.svg`](public/brand/huurbaken-mark.svg) | Cobalt (`#254EDB`) house + Coral (`#E85D3F`) beacon mark |
+| Geometric Emblem (Dark) | [`public/brand/huurbaken-mark-dark.svg`](public/brand/huurbaken-mark-dark.svg) | White (`#FFFFFF`) house + Coral (`#E85D3F`) beacon mark |
+| SVG Browser Favicon | [`public/favicon.svg`](public/favicon.svg) | `64×64` Cobalt tile favicon |
+| React Logo & Dock Mark | [`src/components/HuurbakenLogo.tsx`](src/components/HuurbakenLogo.tsx) | Shared `HuurbakenLogo` & `HuurbakenMark` components used across header, dock, drawer, and footer |
+| Dynamic PNG App Icons & OG Cards | [`src/app/icon.tsx`](src/app/icon.tsx), [`src/app/apple-icon.tsx`](src/app/apple-icon.tsx), [`src/app/[locale]/opengraph-image.tsx`](src/app/%5Blocale%5D/opengraph-image.tsx) | Generated `64×64` icon, `180×180` Apple touch icon, and localized `1200×630` OpenGraph PNG cards |
+
+### Color Palette
+
+Defined in [`src/app/globals.css`](src/app/globals.css) (`@theme` design tokens):
+
+| Role | Token | Hex | Usage |
+| --- | --- | --- | --- |
+| **Primary Cobalt** | `--color-primary` | `#254EDB` | Primary CTAs, brand mark stroke, active states, and app icon background |
+| **Primary Cobalt Hover** | `--color-primary-hover` | `#1D3EB8` | Hover state for primary buttons |
+| **On Primary** | `--color-on-primary` | `#FFFFFF` | Text & icons on Cobalt surfaces |
+| **Accent Coral** | `--color-coral` | `#E85D3F` | Brand beacon accent, active indicators, and validation highlights |
+| **Surface White** | `--color-surface` | `#FFFFFF` | Primary editorial gallery background |
+| **Surface Stone / Linen** | `--color-surface-stone` | `#F8F7F4` | Secondary warm gallery section surface |
+| **On-Surface Ink** | `--color-on-surface` | `#141615` | Primary headings, body copy, and secondary pill buttons |
+| **Muted Ink** | `--color-on-surface-muted` | `#646966` | Eyebrows, subtitles, and metadata labels |
+| **On-Dark Ink** | `--color-on-dark` | `#FFFFFF` | Headings and labels on photography / dark frosted surfaces |
+| **On-Dark Muted** | `--color-on-dark-muted` | `#D4D7D5` | Captions and helper text on dark surfaces |
+| **Outline** | `--color-outline` | `#646966` | Hover border emphasis |
+| **Subtle Outline Rule** | `--color-outline-subtle` | `#E6E4DF` | Card borders, hairlines, and section dividers |
+
+### Typography & Font Names
+
+- **Primary Font Family:** **`Plus Jakarta Sans`** (loaded via `next/font/google` in [`src/app/[locale]/layout.tsx`](src/app/%5Blocale%5D/layout.tsx), CSS variable `--font-jakarta`, subset `latin`, weights `400`, `500`, `600`, `700`, `800`).
+- **Fallback Stack:** `"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`
+- **Role Tokens (`globals.css`):** `--font-display`, `--font-headline`, `--font-title`, `--font-body`, `--font-label` all resolve cleanly to `Plus Jakarta Sans`.
+
+| Type Token | Size / Line Height | Weight | Letter Spacing |
+| --- | --- | --- | --- |
+| `--text-display` / `--text-display-mobile` | `56px / 60px` (`32px / 36px` mobile) | `800` | `-1.4px` (`-0.6px` mobile) |
+| `--text-headline-lg` / `-mobile` | `38px / 44px` (`28px / 34px` mobile) | `800` (`700` mobile) | `-0.8px` (`-0.4px` mobile) |
+| `--text-headline-md` | `28px / 34px` | `700` | `-0.4px` |
+| `--text-headline-sm` | `20px / 28px` | `700` | `0px` |
+| `--text-title-lg` / `--text-title-md` | `18px / 24px` · `15px / 22px` | `700` | `-0.2px` · `0px` |
+| `--text-body-lg` / `-md` / `-sm` | `17px / 26px` · `15px / 23px` · `13px / 20px` | `400` | `0px` |
+| `--text-label-lg` / `-md` / `-sm` | `14px / 20px` · `12px / 16px` · `12px / 16px` | `700` | `0px` · `0.3px` · `1.0px` |
+
+---
+
 ## Tech Stack
 
 - **Framework:** Next.js `^16.5.0` (App Router, Turbopack, static SSG per locale) & React `^19.3.1`
-- **Language & Styling:** TypeScript (`^7.0.2`), Tailwind CSS v4 (`@tailwindcss/postcss`, `@tailwindcss/forms`), `Plus Jakarta Sans`
+- **Language & Styling:** TypeScript (`^7.0.2`), Tailwind CSS v4 (`@tailwindcss/postcss`, `@tailwindcss/forms`)
 - **Internationalization:** `next-intl` (`^4.16.3`) with localized URL slugs (`en` default without prefix, `nl` under `/nl/...`)
 - **Motion & UX:** GSAP (`^3.15.1` + `ScrollTrigger`) and Lenis (`^1.3.30`) with desktop-only luxury parallax/pinning and lightweight mobile GPU animations
 - **Forms & Email:** `react-hook-form`, `zod`, and `nodemailer` (`^10.6.3`) via `POST /api/inquiry`
@@ -32,9 +91,9 @@ npm install
 
 ### 3. Configure Environment Variables
 
-Create a local environment file `.env.local` in the project root (ignored by Git via `.gitignore`):
+Create `.env.local` (or `.env`, both ignored by Git via [`.gitignore`](.gitignore)) in the project root:
 
-> **Important:** Never place live passwords or API secrets inside `.env.example`, as `.env.example` is tracked by Git.
+> **Important:** Keep real credentials only inside `.env` / `.env.local` — never commit live passwords to [`.env.example`](.env.example).
 
 ```env
 # Canonical public URL (used for metadata, JSON-LD logo, and OpenGraph tags)
@@ -59,9 +118,9 @@ SMTP_ALLOW_DEMO=false
 FORMSPREE_ENDPOINT=
 ```
 
-**SMTP TLS note for Nodemailer:**
+**SMTP TLS note:**
 - Use `SMTP_PORT=465` with `SMTP_SECURE=true` (implicit SSL/TLS), **or**
-- Use `SMTP_PORT=587` with `SMTP_SECURE=false` (STARTTLS).
+- Use `SMTP_PORT=587` with `SMTP_SECURE=false` (STARTTLS — automatically normalized by [`src/lib/mailer.ts`](src/lib/mailer.ts)).
 
 ### 4. Run Locally
 
